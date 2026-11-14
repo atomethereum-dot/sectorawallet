@@ -1062,6 +1062,14 @@ html.iosapp .stage,html.iosapp .device,html.iosapp .app{height:var(--app-h)}
 .bnote p{margin:0}.bnote .btn{height:44px;margin-top:12px;font-size:14.5px}
 .sc:has(> .kp.sm)>.pct{margin-top:auto;padding-top:8px}
 .sc:has(> .kp.sm)>.pct button{height:34px}
+/* extension de Chrome (panel lateral alto y estrecho): el espacio libre se reparte, sin un hueco grande en medio */
+@media (min-height:900px) and (max-width:520px){
+  .ext .sc:has(> .sendpad) .amt{margin-top:auto!important;margin-bottom:auto;padding:8px 0}
+  .ext .sendpad{flex:0 0 auto}
+  .ext .sendpad .kp{flex:0 0 auto;height:300px}
+  .ext .sc>.kp.sm{max-height:270px}
+  .ext .sc:has(> .kp.sm)>.nbar+.sw{margin-top:auto}
+}
 .bgrp{display:flex;align-items:center;gap:8px;margin:14px 0 2px;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--fa)}
 /* revisar y enviado: tambien se compactan en pantallas bajas en vez de cortarse */
 .screen .sg{width:min(100%,290px,max(110px,calc(100dvh - 627px)))}
@@ -3433,13 +3441,19 @@ let fitT = 0; const refit = () => { clearTimeout(fitT); fitT = setTimeout(fitGlo
 function bindTheme() { $app.querySelectorAll('[data-themeset]').forEach(b => b.addEventListener('click', () => { store.set('theme', b.dataset.themeset); applyTheme(); render(); }));
   const t = $app.querySelector('#themeTgl'); if (t) t.addEventListener('click', () => { const L = document.documentElement.dataset.theme === 'light'; store.set('theme', L ? 'dark' : 'light'); applyTheme(); render(); }); }
 /* ---------- instalar como app (Android, iPhone, ordenador) ---------- */
-const STANDALONE = () => matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: minimal-ui)').matches || navigator.standalone === true;
+/* teclado fisico (ordenador y extension): numeros, punto y borrar escriben en el teclado de la pantalla */
+document.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || !$app || S.sheet) return; const t = e.target; if (t && t.closest && t.closest('input,textarea,select,[contenteditable="true"]')) return;
+  const k = /^[0-9]$/.test(e.key) ? e.key : e.key === '.' || e.key === ',' ? '.' : e.key === 'Backspace' ? 'del' : null; if (!k) return;
+  const b = $app.querySelector(`[data-k="${k}"],[data-sk="${k}"],[data-bk="${k}"]`); if (b && !b.disabled) { e.preventDefault(); b.click(); } });
+const EXT = location.protocol === 'chrome-extension:';   // extension de Chrome: ya es una app, no se ofrece instalar
+const STANDALONE = () => EXT || matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: minimal-ui)').matches || navigator.standalone === true;
 const IOSDEV = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const ANDROID = /Android/.test(navigator.userAgent);
 let BIP = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); BIP = e; S.bipWait = false; if (S.sheet === 'install' && $app) render(); });
 window.addEventListener('appinstalled', () => { BIP = null; store.set('instHide', '1'); if (S.sheet === 'install') S.sheet = null; if ($app) { render(); toast('Sectora Wallet is installed'); } });
 if (STANDALONE()) document.documentElement.classList.add('standalone');
+if (EXT) document.documentElement.classList.add('ext');
 /* app instalada en iPhone con barra de estado transparente: Safari deja la altura corta (sin la barra de estado) y sobra una franja abajo; se usa la altura real */
 function fixAppH() { if (!(/iPhone|iPod/.test(navigator.userAgent) && STANDALONE())) return; const port = innerHeight >= innerWidth, sh = port ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
   const h = Math.max(innerHeight, document.documentElement.clientHeight, sh); document.documentElement.style.setProperty('--app-h', h + 'px'); document.documentElement.classList.add('iosapp'); }
