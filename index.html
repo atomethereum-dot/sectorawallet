@@ -529,10 +529,10 @@ button.lg:hover{transform:translate(-50%,-50%) scale(1.04)}
 .kv .m{font:500 13.5px/1.4 var(--mono)}
 .slide{position:relative;height:66px;border-radius:33px;background:var(--s1);border:1px solid var(--ln);touch-action:none;user-select:none;-webkit-user-select:none}
 .slide .kn{position:absolute;left:5px;top:5px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--b);cursor:grab}
-.slide .tx{position:absolute;inset:0;display:grid;place-items:center;font-weight:500;font-size:15.5px;padding-left:40px;color:rgba(255,255,255,.9);pointer-events:none}
+.slide .tx{position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1.2;font-weight:500;font-size:15.5px;padding:0 60px 0 66px;color:rgba(255,255,255,.9);pointer-events:none}
 .slide .ch{position:absolute;right:22px;top:50%;transform:translateY(-50%);display:flex;pointer-events:none}
 .slide.done .kn{background:var(--ok)}
-.slide.done .tx{padding-left:0}
+.slide.done .tx{padding:0 16px}
 /* firmado */
 .sg{position:relative;width:min(100%,290px);aspect-ratio:1;margin:6px auto 0}
 .sg canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -1032,6 +1032,7 @@ html.iosapp .stage,html.iosapp .device,html.iosapp .app{height:var(--app-h)}
 .wcflds{margin-top:10px;padding:4px 14px;max-height:280px;overflow:auto}
 .wcflds div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--ln);font-size:13px}.wcflds div:last-child{border-bottom:0}
 .wcflds span{color:var(--mu);flex:none;max-width:45%;overflow-wrap:anywhere}.wcflds b{font-weight:500;text-align:right;overflow-wrap:anywhere;min-width:0}
+.wcchg b.neg{color:var(--bad)}.wcchg b.pos{color:var(--ok)}.wcchg b{overflow-wrap:anywhere;min-width:0}
 .wcact{margin-top:14px;padding:13px 15px;font-size:15px;line-height:1.5}.wcact .mono{font-size:13px}
 .wcadd{display:grid;gap:10px;margin-top:16px}.wcin{padding-right:6px}.wcin input{font:500 14px/1.3 var(--mono)}
 .wcpaste{flex:none;padding:9px 13px;border-radius:11px;background:var(--tile);color:var(--b2);font-weight:500;font-size:14px}
@@ -1177,7 +1178,7 @@ async function setLang(l) { LANG = l; store.set('lang', l); await loadLang(l); S
 const ICV = { '#f6f7fb': 'var(--tx)', '#8b93a6': 'var(--mu)', '#545c6e': 'var(--fa)', '#5c9bff': 'var(--b2)', '#f0b54a': 'var(--warn)', '#ff6b5c': 'var(--bad)', '#000': 'var(--onw,#000)' };
 const ic = (d, s = 20, c = 'currentColor', w = 1.9) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}"${ICV[c] ? ` style="stroke:${ICV[c]}"` : ''} stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const P = {
-  bridge: '<path d="M3 18h18M5 18v-6a7 7 0 0114 0v6M9 18v-4M15 18v-4"/>',
+  bridge: '<path d="M3 18h18M5 18v-6a7 7 0 0114 0v6M9 18v-4M15 18v-4"/>', pwd: '<rect x="2.5" y="6.5" width="19" height="11" rx="3"/><path d="M7 10.5v3M5.7 11.25l2.6 1.5M5.7 12.75l2.6-1.5M12 10.5v3M10.7 11.25l2.6 1.5M10.7 12.75l2.6-1.5M16 13.5h3"/>',
   back: '<path d="M15 5l-7 7 7 7"/>', chk: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', send: '<path d="M7 17L17 7M9 7h8v8"/>', recv: '<path d="M17 7L7 17M15 17H7V9"/>',
   home: '<path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/>', act: '<path d="M4 6h16M4 12h10M4 18h7"/>', lock: '<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 018 0v4"/>',
   gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>',
@@ -1308,7 +1309,7 @@ function armLock() { clearTimeout(idle); S.lastAct = Date.now(); if (S.wallet) i
 const lockIfIdle = () => { if (S.wallet && document.visibilityState !== 'hidden' && S.lastAct && Date.now() - S.lastAct > S.lockMin * 60000) lock(); };   // al volver a la app despues del tiempo de bloqueo
 document.addEventListener('visibilitychange', lockIfIdle); window.addEventListener('pageshow', lockIfIdle); window.addEventListener('focus', lockIfIdle);
 ['pointerdown', 'keydown'].forEach(e => document.addEventListener(e, armLock, { passive: true }));
-function lock() { S.wallet = null; S.draft = null; S.seed = null; S.solSk = null; S.revealWords = null; go('unlock'); }
+function lock() { S.wallet = null; S.draft = null; S.seed = null; S.solSk = null; S.revealWords = null; S.cpBio = null; go('unlock'); }
 const HASHOK = h => /^(0x[0-9a-fA-F]{64}|[1-9A-HJ-NP-Za-km-z]{43,90})$/.test(String(h || ''));
 const ADDROK = a => /^(0x[0-9a-fA-F]{40}|[1-9A-HJ-NP-Za-km-z]{32,44})$/.test(String(a || ''));
 const txs = () => { try { const L = JSON.parse(store.get('txs') || '[]'); return Array.isArray(L) ? L.filter(t => t && HASHOK(t.hash)).map(t => ({ ...t, token: SYM(t.token), outToken: t.outToken != null ? SYM(t.outToken) : t.outToken, to: ADDROK(t.to) ? t.to : '', app: t.app != null ? TNAME(t.app) : t.app, prev: Array.isArray(t.prev) ? t.prev.filter(HASHOK) : t.prev })) : []; } catch (e) { return []; } };
@@ -1682,9 +1683,24 @@ V.security = () => { const sc = sec(); return SCREEN(`${NAV('Security', 0, 'home
     <button class="row" data-go="perms"><span class="si">${ic(P.shield, 18, '#5c9bff')}</span><div><b>Token permissions</b><small>See which apps can move your tokens</small></div><span class="end">${ic(P.chev, 15)}</span></button>
     <div class="row"><span class="si">${ic(P.clock, 18, '#5c9bff')}</span><div><b>Auto-lock</b><small>After inactivity</small></div><span class="end pill3">${[1, 5, 15].map(m => `<button class="${S.lockMin === m ? 'on' : ''}" data-lockmin="${m}">${m}m</button>`).join('')}</span></div>
     <div class="row"><span class="si">${ic(P.face, 18, '#5c9bff')}</span><div><b>${BIOCAP} unlock</b><small>${BIO.get() ? 'On · this device' : 'Off · use your password'}</small></div><span class="end"><button class="bioT ${BIO.get() ? 'on' : ''}" id="bioT">${BIO.get() ? (S.bioArm ? 'Tap to turn off' : 'On') : 'Turn on'}</button></span></div>
+    <button class="row" data-go="chpw"><span class="si">${ic(P.pwd, 18, '#5c9bff')}</span><div><b>Change password</b><small>Requires your current password</small></div><span class="end">${ic(P.chev, 15)}</span></button>
     <button class="row" data-go="reveal"><span class="si">${ic(P.key, 18, '#f0b54a')}</span><div><b>Recovery phrase</b><small>Requires your password</small></div><span class="end">${ic(P.chev, 15)}</span></button>
     <button class="row" id="lockNow"><span class="si">${ic(P.lock, 18, '#5c9bff')}</span><div><b>Lock now</b></div><span class="end">${ic(P.chev, 15)}</span></button></div>`); };
 
+V.chpw = () => S.cpBio ? SCREEN(`${NAV('Change password', 0, 'security')}
+  <div class="bioh"><span>${ic(P.face, 40, '#fff', 1.7)}</span></div>
+  <h1 class="h1" style="text-align:center">Password<br><em>changed.</em></h1>
+  <p class="lead" style="text-align:center">Confirm with ${BIONAME} to keep using it to unlock this wallet.</p><div class="err" id="cperr"></div>`,
+  `<button class="btn" id="cpBio">${ic(P.face, 20, '#fff', 1.8)}Confirm with ${BIONAME}</button><button class="btn sec" id="cpSkip">Not now</button>`)
+  : SCREEN(`${NAV('Change password', 0, 'security')}
+  <p class="plead">Your wallet and your funds stay the same. Only the password that unlocks it on this device changes.</p>
+  <form id="cpForm" autocomplete="off"><div class="fld"><label for="cp0">Current password</label><div class="in"><input id="cp0" type="password" autocomplete="current-password"><button type="button" class="ib" data-eye="cp0" aria-label="Show password">${ic(P.eyeoff, 19)}</button></div></div>
+  <div class="fld"><label for="cp1">New password</label><div class="in"><input id="cp1" type="password" autocomplete="new-password"><button type="button" class="ib" data-eye="cp1" aria-label="Show password">${ic(P.eyeoff, 19)}</button></div>
+    <div class="meter" id="meter"><i></i><i></i><i></i><i></i></div><div class="mrow"><span>Strength</span><b id="slabel">—</b></div></div>
+  <div class="reqs" id="reqs">${[['len', '12+ characters'], ['mix', 'Letters and numbers'], ['case', 'Upper and lowercase'], ['sym', 'Symbols']].map(([k, t]) => `<span data-r="${k}">${ic(P.chk, 15, '#5c9bff', 2.6)}${t}</span>`).join('')}</div>
+  <div class="fld"><label for="cp2">Repeat new password</label><div class="in"><input id="cp2" type="password" autocomplete="new-password"><span id="match" hidden style="display:flex;align-items:center;gap:6px;color:var(--b2);font-size:13px;font-weight:500;padding-right:10px">${ic(P.chk, 15, '#5c9bff', 2.6)}Match</span></div><div class="err" id="cperr"></div></div>
+  <div class="prog" id="cprog" hidden><i></i></div><button type="submit" hidden></button></form>`,
+  `<button class="btn" id="cpGo" disabled>Change password</button>`);
 V.reveal = () => S.revealWords ? SCREEN(`${NAV('Recovery phrase', 0, 'security')}
   <div class="vault card"><div class="vh"><span>${ic(P.lock, 17, '#5c9bff', 2)}Recovery phrase</span><em>${S.revealWords.length} WORDS</em></div>
     <div class="wg">${S.revealWords.map((w, i) => `<div class="w"><i>${String(i + 1).padStart(2, '0')}</i><b>${w}</b></div>`).join('')}</div></div>
@@ -2146,15 +2162,19 @@ function scanText(txt) { if (/^wc:/i.test(String(txt || '').trim())) return wcPa
   if (S.view === 'send') render(); else { S.dir = 'fwd'; go('send'); } toast(note); }
 /* ---------- WalletConnect (WalletKit de Reown): conectar la wallet con webs y apps ---------- */
 const WC_PID = '8f269c3d2a230632090ddbb53684b221', WC_NETS = { 'eip155:1': 'eth', 'eip155:56': 'bnb' };
+const WC_SOL = { 'solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp': 'sol', 'solana:4sGjMW1sUnHzSxGspuhpqLDx6wiyjNtZ': 'sol' };   // Solana mainnet (id actual y el antiguo)
+const WC_SSIGN = ['solana_signMessage', 'solana_signTransaction', 'solana_signAllTransactions', 'solana_signAndSendTransaction'], WC_SMETH = [...WC_SSIGN, 'solana_getAccounts', 'solana_requestAccounts'];
 const WC_METHODS = ['eth_sendTransaction', 'personal_sign', 'eth_signTypedData', 'eth_signTypedData_v4', 'wallet_switchEthereumChain', 'wallet_addEthereumChain', 'eth_accounts', 'eth_requestAccounts', 'eth_chainId'];
 let WK = null, WKP = null; const WCQ = [];
 const loadWCLib = () => window.SWWC ? Promise.resolve() : new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'wc.js'; sc.integrity = 'sha384-HoxwGjlq9Wv48q+DQ98dA7wLD100xRIO6SxyLItlp09OFCsnKe089ye+Ni8/e3sW'; sc.onload = () => res(); sc.onerror = () => rej(new Error('wc-lib')); document.head.appendChild(sc); });
 const wcFlag = () => { try { store.set('wc', WK && Object.keys(WK.getActiveSessions()).length ? '1' : ''); } catch (e) {} };
 const wcHost = u => { try { return new URL(u).host; } catch (e) { return String(u || '').replace(/^https?:\/\//, '').split('/')[0]; } };
 const wcAv = (m, s = 44) => `<span class="wcav" style="width:${s}px;height:${s}px;font-size:${Math.round(s * .42)}px" aria-hidden="true">${esc(String((m && m.name) || '?').trim().slice(0, 1).toUpperCase() || '?')}</span>`;
-const wcSup = () => ({ eip155: { chains: Object.keys(WC_NETS), methods: WC_METHODS, events: ['chainChanged', 'accountsChanged'], accounts: Object.keys(WC_NETS).map(c => c + ':' + S.addr) } });
+const wcSup = () => ({ eip155: { chains: Object.keys(WC_NETS), methods: WC_METHODS, events: ['chainChanged', 'accountsChanged'], accounts: Object.keys(WC_NETS).map(c => c + ':' + S.addr) },
+  ...(S.sol && S.solSk ? { solana: { chains: Object.keys(WC_SOL), methods: WC_SMETH, events: ['accountsChanged', 'chainChanged'], accounts: Object.keys(WC_SOL).map(c => c + ':' + S.sol) } } : {}) });
 const wcSess = t => (WK && WK.getActiveSessions()[t]) || null;
 const wcAccts = t => { const s = wcSess(t); return [...new Set((((s && s.namespaces.eip155) || {}).accounts || []).map(a => a.split(':')[2]).filter(Boolean))]; };
+const wcSolAccts = t => { const s = wcSess(t); return [...new Set((((s && s.namespaces.solana) || {}).accounts || []).map(a => a.split(':')[2]).filter(Boolean))]; };
 const wcSessChains = t => { const s = wcSess(t); return [...new Set((((s && s.namespaces.eip155) || {}).accounts || []).map(a => a.split(':').slice(0, 2).join(':')))]; };
 const wcOk = (r, result) => WK.respondSessionRequest({ topic: r.topic, response: { id: r.id, jsonrpc: '2.0', result } });
 const wcErr = (r, code, message) => WK.respondSessionRequest({ topic: r.topic, response: { id: r.id, jsonrpc: '2.0', error: { code, message } } });
@@ -2186,14 +2206,17 @@ async function wcNext() { if (!WK || !S.wallet || S.view === 'wcprop') return; i
   while (WCQ.length) { const r = WCQ.shift(), m = r.params.request.method, P0 = r.params.request.params || [], ch = r.params.chainId;
     try {
       if (!wcSess(r.topic)) continue;
+      if (WC_SOL[ch]) { if (m === 'solana_getAccounts' || m === 'solana_requestAccounts') { await wcOk(r, wcSolAccts(r.topic).map(pubkey => ({ pubkey }))); continue; }
+        if (!WC_SSIGN.includes(m)) { await wcErr(r, 4200, 'Method not supported by Sectora Wallet'); continue; } }
+      else {
       if (m === 'eth_accounts' || m === 'eth_requestAccounts') { await wcOk(r, wcAccts(r.topic)); continue; }
       if (m === 'eth_chainId') { await wcOk(r, ethers.toQuantity(Number(String(ch).split(':')[1] || 1))); continue; }
       if (m === 'wallet_switchEthereumChain' || m === 'wallet_addEthereumChain') { let id = ''; try { id = 'eip155:' + Number(BigInt((P0[0] && P0[0].chainId) || '0x0')); } catch (e) {}
         if (WC_NETS[id] && wcSessChains(r.topic).includes(id)) { await wcOk(r, null); try { await WK.emitSessionEvent({ topic: r.topic, event: { name: 'chainChanged', data: Number(id.split(':')[1]) }, chainId: id }); } catch (e) {} }
         else await wcErr(r, 4902, 'Sectora Wallet supports Ethereum and BNB Chain'); continue; }
-      if (!['personal_sign', 'eth_signTypedData', 'eth_signTypedData_v4', 'eth_sendTransaction'].includes(m) || !WC_NETS[ch]) { await wcErr(r, 4200, 'Method not supported by Sectora Wallet'); continue; }
+      if (!['personal_sign', 'eth_signTypedData', 'eth_signTypedData_v4', 'eth_sendTransaction'].includes(m) || !WC_NETS[ch]) { await wcErr(r, 4200, 'Method not supported by Sectora Wallet'); continue; } }
     } catch (e) { console.warn('[wallet] wc auto', e); continue; }
-    S.wcReq = r; S.wcSimFail = false; wcShow('wcreq'); return; } }
+    S.wcReq = r; S.wcSimFail = false; S.wcSolBlk = null; wcShow('wcreq'); return; } }
 async function wcPair(uri) { uri = String(uri || '').trim();
   if (/^wc:[^@]+@1\b/i.test(uri)) return toast('This app uses an old WalletConnect version that is no longer supported.', 1);
   if (!/^wc:[0-9a-f]{64}@2\?/i.test(uri)) return toast('This is not a WalletConnect code.', 1);
@@ -2216,7 +2239,99 @@ function wcAct(n, to, data, meta) {   // explica en claro que hace la llamada al
     if (sel === '0xa22cb465') { const [op, on] = ab.decode(['address', 'bool'], args); return on ? { t: `Give ${wcAddr(n, op)} control of all your items in this collection`, d: 'This lets the contract move ALL your items of this collection. Only accept it on a marketplace you trust.' } : { t: `Remove the control of ${wcAddr(n, op)} over this collection` }; }
   } catch (e) {}
   return { t: data && data !== '0x' ? `Contract interaction · function <span class="mono">${esc(sel)}</span>` : '' }; }
-function wcInfo(r) { const s = wcSess(r.topic), m = (s && s.peer && s.peer.metadata) || {}, method = r.params.request.method, P0 = r.params.request.params || [], n = NETS[WC_NETS[r.params.chainId]] || NETS.eth, me = S.addr.toLowerCase();
+/* ---------- Solana en WalletConnect: se lee la transaccion (legacy, v0 y v1), se simula y se muestra que cambia en tus saldos antes de firmar ---------- */
+const d58 = v => { const t = String(v || ''); if (!/^[1-9A-HJ-NP-Za-km-z]+$/.test(t)) throw new Error('b58'); const z = t.length - t.replace(/^1+/, '').length, rest = t.slice(z); let h = rest ? ethers.decodeBase58(rest).toString(16) : ''; if (h.length % 2) h = '0' + h; return ethers.getBytes('0x' + '00'.repeat(z) + h); };
+function solTxParse(b) {   // v1: mensaje y luego firmas · legacy y v0: firmas y luego mensaje
+  let o = 0; const need = k => { if (o + k > b.length) throw new Error('short'); }, u8 = () => { need(1); return b[o++]; }, take = k => { need(k); const x = b.slice(o, o + k); o += k; return x; };
+  const cu = () => { let v = 0, sh = 0, x; do { x = u8(); v |= (x & 0x7f) << sh; sh += 7; if (sh > 21) throw new Error('cu16'); } while (x & 0x80); return v; };
+  const T = { sigs: [], ixs: [], luts: [], keys: [] };
+  if (b[0] === 0x81) { T.ver = 1; o = 1; T.ns = u8(); T.nrs = u8(); T.nru = u8(); const mk = take(4), mask = (mk[0] | mk[1] << 8 | mk[2] << 16 | mk[3] << 24) >>> 0;
+    T.bh = take(32); const nix = u8(), nk = u8(); for (let i = 0; i < nk; i++) T.keys.push(take(32));
+    for (let i = 0; i < 32; i++) if (mask >>> i & 1) take(4);   // ajustes de comision y de computo
+    const hd = []; for (let i = 0; i < nix; i++) { const p = u8(), na = u8(), l = take(2); hd.push([p, na, l[0] | l[1] << 8]); }
+    hd.forEach(([p, na, dl]) => T.ixs.push({ p, acc: [...take(na)], d: take(dl) }));
+    T.msg = b.slice(0, o); for (let i = 0; i < T.ns; i++) T.sigs.push(take(64)); }
+  else { const c = cu(); for (let i = 0; i < c; i++) T.sigs.push(take(64)); const ms = o;
+    if (b[o] & 0x80) { T.ver = b[o] & 0x7f; o++; if (T.ver !== 0) throw new Error('ver'); } else T.ver = 'legacy';
+    T.ns = u8(); T.nrs = u8(); T.nru = u8(); const nk = cu(); for (let i = 0; i < nk; i++) T.keys.push(take(32)); T.bh = take(32);
+    const nix = cu(); for (let i = 0; i < nix; i++) { const p = u8(), na = cu(), acc = [...take(na)], dl = cu(); T.ixs.push({ p, acc, d: take(dl) }); }
+    if (T.ver === 0) { const nl = cu(); for (let i = 0; i < nl; i++) { const k = take(32), w = [...take(cu())], r = [...take(cu())]; T.luts.push({ k, w, r }); } }
+    T.msg = b.slice(ms, o); if (T.sigs.length !== T.ns) throw new Error('nsig'); }
+  const all = T.keys.length + T.luts.reduce((a, l) => a + l.w.length + l.r.length, 0);
+  if (o !== b.length || !T.ns || T.ns > T.keys.length || T.nrs >= T.ns || T.nru > T.keys.length - T.ns || T.ixs.some(x => x.p >= all || x.acc.some(a => a >= all))) throw new Error('bad');
+  return T; }
+const solKeyAt = (t, i) => i < t.keys.length ? e58(t.keys[i]) : null;
+const solWire = (t, sig) => { const sg = t.sigs.map((x, i) => i === t.me && sig ? sig : x); return ethers.getBytes(t.ver === 1 ? ethers.concat([t.msg, ...sg]) : ethers.concat([new Uint8Array(cu16(sg.length)), ...sg, t.msg])); };
+function solLooksTx(m) { const ok = b => { try { solTxParse(b); return true; } catch (e) { return false; } }; if (!m.length) return false; if (ok(m)) return true;
+  if (m[0] === 0x81) return ok(ethers.getBytes(ethers.concat([m, new Uint8Array(64 * (m[1] || 0))])));
+  const ns = m[0] === 0x80 ? m[1] : m[0]; return ns > 0 && ns < 128 && ok(ethers.getBytes(ethers.concat([new Uint8Array(cu16(ns)), new Uint8Array(64 * ns), m]))); }
+function wcSolInfo(r) { const s = wcSess(r.topic), m = (s && s.peer && s.peer.metadata) || {}, method = r.params.request.method, P0 = r.params.request.params || {}, me = S.sol;
+  const I = { m, v: wcVer(r.verifyContext, m.url), n: NETS.sol, method, warn: [], body: '', title: 'Request', btn: 'Sign', fee: false, mis: null, misI: null, block: false, sol: true };
+  I.danger = I.v.k === 'bad';
+  const misFor = a => { if (!a || a === me || I.mis) return; const x = ACCTS().find(y => y.sol === a); I.mis = x ? x.name : short(String(a)); I.misI = x ? x.i : null; };
+  const acc = wcSolAccts(r.topic); if (acc.length && !acc.includes(me)) misFor(acc[0]);
+  if (!me || !S.solSk) { I.block = true; I.warn.push('Solana is not available for this account.'); return I; }
+  if (method === 'solana_signMessage') { misFor(P0.pubkey); let b = null; try { b = d58(P0.message); } catch (e) {}
+    if (!b || !b.length || b.length > 4096) { I.block = true; I.warn.push('This signature request is malformed.'); return I; }
+    I.msgB = b; const txt = wcMsgText(ethers.hexlify(b)), siws = /wants you to sign in with your Solana account/.test(txt || '');
+    I.title = siws ? 'Sign in' : 'Sign message'; I.btn = siws ? 'Sign in' : 'Sign';
+    if (siws) { const dom = (txt.split(' wants you')[0] || '').trim().replace(/^https?:\/\//, ''), host = wcHost(m.url); if (dom && host && dom !== host) { I.warn.push(`This sign-in is for ${esc(dom)}, but the app says it is ${esc(host)}.`); I.danger = true; } }
+    if (solLooksTx(b)) { I.block = true; I.warn.push('This message is really a transaction. Signing it could move your funds, so it was blocked.'); }
+    I.body = `<div class="wcmsg card"><pre class="notr${txt == null ? ' mono' : ''}">${esc(txt != null ? txt : ethers.hexlify(b).slice(0, 3000))}</pre></div><p class="fnote">Signing a message is free. It does not send any transaction.</p>`; return I; }
+  const raw = method === 'solana_signAllTransactions' ? (Array.isArray(P0.transactions) ? P0.transactions : []) : [P0.transaction], snd = method === 'solana_signAndSendTransaction';
+  I.title = snd ? 'Review transaction' : raw.length > 1 ? `Sign ${raw.length} transactions` : 'Sign transaction'; I.btn = snd ? 'Send' : 'Sign';
+  try { if (!raw.length || raw.length > 20 || raw.some(x => typeof x !== 'string')) throw new Error('fmt');
+    I.txs = raw.map(x => { const t = solTxParse(ethers.getBytes(ethers.decodeBase64(x))); t.me = t.keys.slice(0, t.ns).findIndex(k => e58(k) === me); return t; }); }
+  catch (e) { I.block = true; I.txs = null; I.warn.push("This transaction format isn't supported. Nothing was signed."); return I; }
+  const nm = I.txs.find(t => t.me < 0); if (nm) { const o = nm.keys.slice(0, nm.ns).map(e58).find(k => ACCTS().some(y => y.sol === k)); if (o) misFor(o); else { I.block = true; I.warn.push("This transaction doesn't ask for a signature from your account."); } }
+  if (I.txs.some(t => t.ixs[0] && solKeyAt(t, t.ixs[0].p) === SOL_SYS && t.ixs[0].d.length >= 4 && t.ixs[0].d[0] === 4 && !t.ixs[0].d[1] && !t.ixs[0].d[2] && !t.ixs[0].d[3])) { I.warn.push("This transaction doesn't expire: the app could send it at any time later. Only sign it if you trust this app."); I.danger = true; }
+  if (snd && I.txs[0].sigs.some((g, i) => i !== I.txs[0].me && g.every(x => !x))) { I.block = true; I.warn.push("This transaction is missing other signatures, so it can't be sent yet."); }
+  I.fee = I.txs.some(t => t.me === 0);
+  I.body = I.block || I.mis ? '' : `<div class="kv card wcchg" id="wcchg"><div>Balance changes<b>Checking…</b></div></div>${I.fee ? '' : '<p class="fnote">The app pays the network fee.</p>'}`;
+  return I; }
+async function wcSolSim(txs) {   // simula cada transaccion con los saldos de antes y despues de tus cuentas
+  const n = NETS.sol, me = S.sol, meB = b32(me), o = { fee: 0n, sol: 0n, tok: {}, dele: [], block: [], fail: false }, TP = [SPL_T, SPL_T22];
+  for (const t of txs) { const raw = ethers.encodeBase64(solWire(t, null)), cfg = { encoding: 'base64', sigVerify: false, replaceRecentBlockhash: true, commitment: 'confirmed' };
+    const s1 = await rpc(n, 'simulateTransaction', [raw, cfg]), v1 = s1 && s1.value; if (!v1) throw new Error('sim'); if (v1.err) { o.fail = true; continue; }
+    const la = v1.loadedAddresses || {}, nk = t.keys.length, wr = [me];
+    t.keys.forEach((k, i) => { if (i < t.ns ? i < t.ns - t.nrs : i < nk - t.nru) wr.push(e58(k)); }); (la.writable || []).forEach(a => wr.push(a));
+    const addrs = [...new Set(wr)].slice(0, 64), pre = [];
+    for (let i = 0; i < addrs.length; i += 10) pre.push(...(await rpc(n, 'getMultipleAccounts', [addrs.slice(i, i + 10), { encoding: 'base64', commitment: 'confirmed', dataSlice: { offset: 0, length: 165 } }])).value);
+    const s2 = await rpc(n, 'simulateTransaction', [raw, { ...cfg, accounts: { encoding: 'base64', addresses: addrs } }]), v = s2 && s2.value; if (!v) throw new Error('sim'); if (v.err) { o.fail = true; continue; }
+    if (t.me === 0) o.fee += BigInt(v.fee || 0); const post = v.accounts || [];
+    addrs.forEach((a, i) => { const A = pre[i], B = post[i];
+      if (a === me) { o.sol += (B ? BigInt(B.lamports) : 0n) - (A ? BigInt(A.lamports) : 0n); if (B && B.owner !== SOL_SYS) o.block.push('This transaction would give a program control of your Solana account.'); return; }
+      const ad = accBytes(A), bd = accBytes(B), mA = A && TP.includes(A.owner) && ad.length >= 165 && sameB(ad.slice(32, 64), meB), mB = B && TP.includes(B.owner) && bd.length >= 165 && sameB(bd.slice(32, 64), meB);
+      if (mA && B && !mB) o.block.push('This transaction would hand one of your token accounts to someone else.');
+      if (!mA && !mB) return; const mint = e58((mA ? ad : bd).slice(0, 32)); o.tok[mint] = (o.tok[mint] || 0n) + (mB ? rdU64(bd, 64) : 0n) - (mA ? rdU64(ad, 64) : 0n);
+      if (mB && bd[72] === 1) { const dg = bd.slice(76, 108), amt = rdU64(bd, 121); if (amt > 0n && !(mA && ad[72] === 1 && sameB(ad.slice(76, 108), dg) && rdU64(ad, 121) >= amt)) o.dele.push({ mint, who: e58(dg), amt }); } }); }
+  o.sol += o.fee; const mints = [...new Set([...Object.keys(o.tok).filter(k => o.tok[k] !== 0n), ...o.dele.map(x => x.mint)])], meta = {};
+  mints.forEach(k => { const t = toks(n).find(x => x.mint === k); if (t) meta[k] = { s: t.native ? 'wSOL' : t.s, d: t.d, t }; });
+  const un = mints.filter(k => !meta[k]);
+  for (let i = 0; i < un.length; i += 10) { try { const r = await rpc(n, 'getMultipleAccounts', [un.slice(i, i + 10), { encoding: 'base64', dataSlice: { offset: 44, length: 1 } }]); r.value.forEach((a, j) => { const d = accBytes(a); if (d.length) meta[un[i + j]] = { s: short(un[i + j]), d: d[0] }; }); } catch (e) {} }
+  o.meta = meta; return o; }
+function wcSolPaint(r, o, q) { const n = NETS.sol, ch = q('#wcchg'), sim = q('#wcsim'), ok = q('#wcOk'), nat = n.tokens[0], px = t => t && pxOf(n, t), W = [];
+  const row = (v, d, sym, t) => { const a = Number(ethers.formatUnits(v < 0n ? -v : v, d)), p = px(t); return `<div>${v < 0n ? 'You send' : 'You receive'}<b class="${v < 0n ? 'neg' : 'pos'}">${v < 0n ? '−' : '+'}${fmtAmt(a)} <span class="notr">${esc(sym)}</span>${p ? ' · ' + fmtUsd(a * p.usd) : ''}</b></div>`; };
+  const rows = []; if (o.sol !== 0n) rows.push(row(o.sol, 9, 'SOL', nat));
+  Object.entries(o.tok).forEach(([k, v]) => { const m = o.meta[k]; if (v !== 0n) rows.push(m ? row(v, m.d, m.s, m.t) : `<div>${v < 0n ? 'You send' : 'You receive'}<b class="${v < 0n ? 'neg' : 'pos'}">${v < 0n ? '−' : '+'}<span class="mono">${esc(v < 0n ? String(-v) : String(v))}</span> · <span class="mono">${short(k)}</span></b></div>`); });
+  if (ch) ch.innerHTML = o.fail ? '<div>Balance changes<b>—</b></div>' : rows.length ? rows.join('') : '<div>Balance changes<b>No changes to your balances</b></div>';
+  o.dele.forEach(x => { const m = o.meta[x.mint]; W.push(['bad', `This lets <span class="mono">${short(x.who)}</span> move up to <span class="notr">${m ? `${fmtAmt(ethers.formatUnits(x.amt, m.d))} ${esc(m.s)}` : `${esc(String(x.amt))} · ${short(x.mint)}`}</span> from your wallet without asking you again.`]); });
+  if (o.fail) W.push(['bad', 'The network says this transaction would fail. If you send it, you could lose the fee.']);
+  o.block.forEach(b => W.push(['bad', b])); if (o.dele.length || o.fail) S.wcSimFail = true;
+  if (o.block.length) { S.wcSolBlk = r.id; if (ok) ok.disabled = true; }
+  if (sim) sim.innerHTML = W.map(([k, t]) => `<div class="wcv ${k}">${ic(P.info, 16, 'currentColor', 2.2)}<span>${t}</span></div>`).join('');
+  const fe = q('#wcfee'); if (fe) { const f = Number(ethers.formatUnits(o.fee, 9)), p = px(nat); fe.textContent = o.fail ? '—' : `${fmtAmt(f)} SOL${p ? ' · ' + fmtUsd(f * p.usd) : ''}`; } }
+async function wcSolExec(r) { const method = r.params.request.method, I = wcSolInfo(r);
+  if (I.block || I.mis || !S.solSk || S.wcSolBlk === r.id) throw new UErr("This request can't be signed.");
+  if (method === 'solana_signMessage') return { signature: e58(SWSOL.sign(I.msgB, S.solSk)) };
+  const sg = I.txs.map(t => { const sig = SWSOL.sign(t.msg, S.solSk); return { sig, raw: solWire(t, sig), id: t.me === 0 ? sig : t.sigs[0] }; });
+  if (method === 'solana_signTransaction') return { signature: e58(sg[0].sig), transaction: ethers.encodeBase64(sg[0].raw) };
+  if (method === 'solana_signAllTransactions') return { transactions: sg.map(x => ethers.encodeBase64(x.raw)) };
+  if (method === 'solana_signAndSendTransaction') { const x = sg[0], hash = e58(x.id); await solSend(NETS.sol, x.raw);
+    keepTx({ hash, to: '', amount: '0', token: 'SOL', net: NETS.sol.name, netId: 'sol', kind: 'dapp', app: String(I.m.name || 'App').slice(0, 40), time: Date.now(), st: 'pend' }); return { signature: hash }; }
+  throw new UErr('Method not supported.'); }
+function wcInfo(r) { if (WC_SOL[r.params.chainId]) return wcSolInfo(r);
+  const s = wcSess(r.topic), m = (s && s.peer && s.peer.metadata) || {}, method = r.params.request.method, P0 = r.params.request.params || [], n = NETS[WC_NETS[r.params.chainId]] || NETS.eth, me = S.addr.toLowerCase();
   const I = { m, v: wcVer(r.verifyContext, m.url), n, method, warn: [], body: '', title: 'Request', btn: 'Sign', fee: false, mis: null, misI: null, block: false };
   I.danger = I.v.k === 'bad';
   const misFor = a => { if (!a || String(a).toLowerCase() === me || I.mis) return; const x = ACCTS().find(y => y.addr.toLowerCase() === String(a).toLowerCase()); I.mis = x ? x.name : short(String(a)); I.misI = x ? x.i : null; };
@@ -2251,6 +2366,7 @@ function wcInfo(r) { const s = wcSess(r.topic), m = (s && s.peer && s.peer.metad
   return I; }
 async function wcExec(r) { const method = r.params.request.method, P0 = r.params.request.params || [];
   if (!S.wallet) throw new UErr('Unlock the wallet first.');
+  if (WC_SOL[r.params.chainId]) return wcSolExec(r);
   if (method === 'personal_sign') { let [raw, ad] = P0; if (typeof raw === 'string' && typeof ad === 'string' && ethers.isAddress(raw) && !ethers.isAddress(ad)) raw = ad; return S.wallet.signMessage(ethers.isHexString(raw) ? ethers.getBytes(raw) : String(raw)); }
   if (method === 'eth_signTypedData' || method === 'eth_signTypedData_v4') { let [ad, d] = P0; if (typeof d === 'string' && ethers.isAddress(d) && !ethers.isAddress(ad)) d = ad; const td = typeof d === 'string' ? JSON.parse(d) : d, types = { ...(td.types || {}) }; delete types.EIP712Domain; return S.wallet.signTypedData(td.domain || {}, types, td.message || {}); }
   if (method === 'eth_sendTransaction') { const n = NETS[WC_NETS[r.params.chainId]], I = wcInfo(r), t = I.tx; if (!n || I.block || !t) throw new UErr("This transaction can't be sent.");
@@ -2263,12 +2379,12 @@ async function wcExec(r) { const method = r.params.request.method, P0 = r.params
   throw new UErr('Method not supported.'); }
 V.wcprop = () => { const p = S.wcProp; if (!p || !window.SWWC) return SCREEN(`${NAV('Connect an app', 0, 'home')}<p class="hnone">No pending request.</p>`);
   const m = p.params.proposer.metadata || {}, v = wcVer(p.verifyContext, m.url); let ns = null; try { ns = SWWC.buildApprovedNamespaces({ proposal: p.params, supportedNamespaces: wcSup() }); } catch (e) {}
-  const chs = ns && ns.eip155 ? [...new Set(ns.eip155.chains || ns.eip155.accounts.map(a => a.split(':').slice(0, 2).join(':')))].filter(c => WC_NETS[c]).map(c => NETS[WC_NETS[c]].name) : [];
+  const sol = !!(ns && ns.solana && ns.solana.accounts && ns.solana.accounts.length), chs = [...(ns && ns.eip155 ? [...new Set(ns.eip155.chains || ns.eip155.accounts.map(a => a.split(':').slice(0, 2).join(':')))].filter(c => WC_NETS[c]).map(c => NETS[WC_NETS[c]].name) : []), ...(sol ? [NETS.sol.name] : [])];
   return SCREEN(`<div class="wch">${wcAv(m, 64)}<h1 class="h1 notr">${esc(m.name || 'App')}</h1><p class="wcurl mono">${esc(wcHost(m.url) || '')}</p><p class="lead">wants to connect to your wallet</p></div>
   <div class="wcv ${v.k}">${ic(v.k === 'ok' ? P.chk : P.info, 16, 'currentColor', 2.2)}<span>${esc(v.t)}</span></div>
-  <div class="kv card"><div>Account<b><span class="notr">${esc(S.name)}</span> · <span class="mono">${short(S.addr)}</span></b></div><div>Networks<b>${chs.length ? chs.join(' · ') : '—'}</b></div></div>
+  <div class="kv card"><div>Account<b><span class="notr">${esc(S.name)}</span> · <span class="mono">${short(sol && !(ns && ns.eip155) ? S.sol : S.addr)}</span></b></div>${sol && ns && ns.eip155 ? `<div>${NETS.sol.name}<b class="mono">${short(S.sol)}</b></div>` : ''}<div>Networks<b>${chs.length ? chs.join(' · ') : '—'}</b></div></div>
   ${ns ? `<div class="wcperm card"><div>${ic(P.chk, 15, '#5c9bff', 2.6)}<span>See your address and balances</span></div><div>${ic(P.chk, 15, '#5c9bff', 2.6)}<span>Ask you to approve transactions and signatures</span></div><div class="no">${ic('<path d="M6 6l12 12M18 6L6 18"/>', 15, 'currentColor', 2.4)}<span>Move funds without your approval</span></div></div>`
-    : `<div class="wcv bad">${ic(P.info, 16, 'currentColor', 2.2)}<span>This app needs a network Sectora doesn't support yet. Sectora connects on Ethereum and BNB Chain.</span></div>`}`,
+    : `<div class="wcv bad">${ic(P.info, 16, 'currentColor', 2.2)}<span>This app needs a network Sectora doesn't support yet. Sectora connects on Ethereum, BNB Chain and Solana.</span></div>`}`,
   `<div class="wcbtns"><button class="btn sec" id="wcRej">Reject</button><button class="btn" id="wcOk" ${ns ? '' : 'disabled'}>Connect</button></div>`); };
 V.wcreq = () => { const r = S.wcReq; if (!r || !WK) return SCREEN(`${NAV('Request', 0, 'home')}<p class="hnone">No pending request.</p>`);
   const I = wcInfo(r);
@@ -2277,10 +2393,10 @@ V.wcreq = () => { const r = S.wcReq; if (!r || !WK) return SCREEN(`${NAV('Reques
   <div class="wcv ${I.v.k}">${ic(I.v.k === 'ok' ? P.chk : P.info, 16, 'currentColor', 2.2)}<span>${esc(I.v.t)}</span></div>
   ${I.mis ? `<div class="wcv bad">${ic(P.info, 16, 'currentColor', 2.2)}<span>This app is connected to <b class="notr">${esc(I.mis)}</b>. Switch to that account to continue.</span></div>${I.misI != null ? `<button class="btn sec wcsw" id="wcSwitch">Switch account</button>` : ''}` : ''}
   ${I.warn.map(w => `<div class="wcv bad">${ic(P.info, 16, 'currentColor', 2.2)}<span>${w}</span></div>`).join('')}
+  <div id="wcsim"></div>
   ${I.body}
-  <div class="kv card"><div>Network<b>${NDOT(I.n)} ${I.n.name}</b></div><div>Account<b><span class="notr">${esc(S.name)}</span> · <span class="mono">${short(S.addr)}</span></b></div>${I.fee ? '<div>Network fee<b id="wcfee">Estimating…</b></div>' : ''}</div>
-  <div id="wcsim"></div>`,
-  `<div class="wcbtns"><button class="btn sec" id="wcRej">Reject</button><button class="btn" id="wcOk" ${I.mis || I.block ? 'disabled' : ''}>${I.btn}</button></div>`); };
+  <div class="kv card"><div>Network<b>${NDOT(I.n)} ${I.n.name}</b></div><div>Account<b><span class="notr">${esc(S.name)}</span> · <span class="mono">${short(I.sol ? S.sol : S.addr)}</span></b></div>${I.fee ? '<div>Network fee<b id="wcfee">Estimating…</b></div>' : ''}</div>`,
+  `<div class="wcbtns"><button class="btn sec" id="wcRej">Reject</button><button class="btn" id="wcOk" ${I.mis || I.block || (I.sol && S.wcSolBlk === r.id) ? 'disabled' : ''}>${I.btn}</button></div>`); };
 V.wcapps = () => { const L = WK ? Object.values(WK.getActiveSessions()) : null;
   return SCREEN(`${NAV('Connected apps', 0, 'settings')}
   <p class="plead">Connect Sectora to websites and apps with WalletConnect. On the site, choose WalletConnect and scan its QR code.</p>
@@ -2288,8 +2404,8 @@ V.wcapps = () => { const L = WK ? Object.values(WK.getActiveSessions()) : null;
     <div class="in wcin"><input id="wcuri" placeholder="Or paste the wc: link" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="WalletConnect link"><button class="wcpaste" id="wcpaste">Paste</button></div>
     <button class="btn sec" id="wcgo">Connect</button></div>
   <div class="lbl gl2">Your connections</div>
-  ${S.wcInitErr && !WK ? "<p class=\"hnone\">Couldn't reach WalletConnect right now. Check your internet and try again.</p>" : !L ? '<p class="hnone">Loading…</p>' : L.length ? `<div class="clist">${L.map(s => { const m = (s.peer && s.peer.metadata) || {}, ac = wcAccts(s.topic), x = ACCTS().find(y => ac.some(a => a.toLowerCase() === y.addr.toLowerCase())), ch = wcSessChains(s.topic).filter(c => WC_NETS[c]).map(c => NETS[WC_NETS[c]].name);
-      return `<div class="crow wcrow"><span class="cav">${wcAv(m, 40)}</span><span class="ct"><b class="notr">${esc(m.name || 'App')}</b><small class="mono">${esc(wcHost(m.url))}</small><small><span class="notr">${esc(x ? x.name : short(ac[0] || ''))}</span> · ${ch.join(' · ')}</small></span><button class="prm" data-wcdis="${esc(s.topic)}">Disconnect</button></div>`; }).join('')}</div>`
+  ${S.wcInitErr && !WK ? "<p class=\"hnone\">Couldn't reach WalletConnect right now. Check your internet and try again.</p>" : !L ? '<p class="hnone">Loading…</p>' : L.length ? `<div class="clist">${L.map(s => { const m = (s.peer && s.peer.metadata) || {}, ac = wcAccts(s.topic), sa = wcSolAccts(s.topic), x = ACCTS().find(y => ac.some(a => a.toLowerCase() === y.addr.toLowerCase()) || sa.includes(y.sol)), ch = [...wcSessChains(s.topic).filter(c => WC_NETS[c]).map(c => NETS[WC_NETS[c]].name), ...(sa.length ? [NETS.sol.name] : [])];
+      return `<div class="crow wcrow"><span class="cav">${wcAv(m, 40)}</span><span class="ct"><b class="notr">${esc(m.name || 'App')}</b><small class="mono">${esc(wcHost(m.url))}</small><small><span class="notr">${esc(x ? x.name : short(ac[0] || sa[0] || ''))}</span> · ${ch.join(' · ')}</small></span><button class="prm" data-wcdis="${esc(s.topic)}">Disconnect</button></div>`; }).join('')}</div>`
     : `<div class="cempty" style="margin-top:28px">${ic(P.link, 32, '#545c6e', 1.6)}<p>No connected apps yet.</p></div>`}
   <div class="note" style="margin-top:18px">${ic(P.info, 17, '#5c9bff')}<span>Only connect to sites you trust. Sectora always asks you before signing anything, and an app can never move your funds on its own.</span></div>
   <p class="wclic notr">WalletConnect · Portions © 2025 Reown, Inc. All Rights Reserved</p>`); };
@@ -2310,10 +2426,13 @@ function wcBind() { const q = s => $app.querySelector(s), qa = s => $app.querySe
     if (sw) sw.addEventListener('click', () => { if (!S.seed) return lock(); useAcct(I.misI); toast(`Switched to ${S.name}`); render(); });
     if (rj) rj.addEventListener('click', async () => { rj.disabled = true; try { await wcErr(r, 4001, 'User rejected the request'); } catch (e) {} S.wcReq = null; toast('Rejected'); wcBack(); });
     if (ok) ok.addEventListener('click', async () => { if (ok.disabled) return; if ((I.danger || S.wcSimFail) && ok.dataset.arm !== '1') { ok.dataset.arm = '1'; ok.textContent = 'Tap again to confirm'; return; }
-      if (!S.wallet) return lock(); ok.disabled = true; if (rj) rj.disabled = true; ok.textContent = I.method === 'eth_sendTransaction' ? 'Sending…' : 'Signing…'; let res;
+      if (!S.wallet) return lock(); ok.disabled = true; if (rj) rj.disabled = true; const snd = I.method === 'eth_sendTransaction' || I.method === 'solana_signAndSendTransaction'; ok.textContent = snd ? 'Sending…' : 'Signing…'; let res;
       try { res = await wcExec(r); } catch (e) { console.warn('[wallet] wc exec', e); ok.disabled = false; if (rj) rj.disabled = false; ok.dataset.arm = ''; ok.textContent = I.btn; return toast(errMsg(e, "Couldn't complete the request. Try again."), 1); }
-      try { await wcOk(r, res); toast(I.method === 'eth_sendTransaction' ? 'Sent. Follow it in Activity.' : 'Signed'); } catch (e) { toast(I.method === 'eth_sendTransaction' ? 'Sent, but the app may not have been notified.' : "Signed, but the app didn't receive it. Try again from the app.", 1); }
+      try { await wcOk(r, res); toast(snd ? 'Sent. Follow it in Activity.' : 'Signed'); } catch (e) { toast(snd ? 'Sent, but the app may not have been notified.' : "Signed, but the app didn't receive it. Try again from the app.", 1); }
       S.wcReq = null; wcBack(); });
+    if (I.sol && I.txs && !I.block && !I.mis) wcSolSim(I.txs).then(o => { if (S.wcReq === r && S.view === 'wcreq') wcSolPaint(r, o, q); }).catch(e => { console.warn('[wallet] wc sol sim', e); if (S.wcReq !== r) return; S.wcSimFail = true;
+      const ch = q('#wcchg'), sim = q('#wcsim'), fe = q('#wcfee'); if (ch) ch.innerHTML = '<div>Balance changes<b>—</b></div>'; if (fe) fe.textContent = '—';
+      if (sim) sim.innerHTML = `<div class="wcv warn">${ic(P.info, 16, 'currentColor', 2.2)}<span>Couldn't check what this transaction does right now. Only continue if you trust this app.</span></div>`; });
     if (I.fee && I.tx && !I.block) { const n = I.n, t = I.tx, nat = toks(n).find(x => x.native);
       (async () => { let gas = null; try { gas = t.gas ? BigInt(t.gas) : await estGas(n, { to: t.to, value: t.value, data: t.data }, null); } catch (e) { gas = null; }
         if (S.wcReq !== r) return; const sim = q('#wcsim');
@@ -2333,7 +2452,7 @@ V.receive = () => { const n = curNet(), a = addrOf(n); return SCREEN(`${NAV('Rec
   ${SHEET()}`); };
 
 V.send = () => { const n = curNet(), t = tokOf(n, S.tok), a = S.amt || '', cs = CONTACTS.get().filter(c => c.k === (n.kind === 'sol' ? 'sol' : 'evm')).slice(0, 12), rec = [...new Set(txs().filter(x => (x.netId || 'eth') === n.id && x.to).map(x => x.to))].filter(r => !contactOf(r)).slice(0, 3);
-  const solSpl = n.kind === 'sol' && !t.native; return SCREEN(`${NAV('Send', 0, 'home')}
+  return SCREEN(`${NAV('Send', 0, 'home')}
   <div class="nbar" style="justify-content:center;margin-top:2px">${NETPILL()}</div>
   <div class="to card" style="margin-top:12px"><span id="idn">${IDN(38, S.to)}</span><div class="tx"><small>To · ${n.name}<em class="cnm notr" id="cnm"></em></small><input id="to" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="${n.kind === 'sol' ? 'Solana address' : 'Address 0x…'}" value="${esc(S.to || '')}" aria-label="Recipient address"></div><span class="ok" id="valid" hidden style="color:var(--b2)">${ic(P.chk, 14, '#5c9bff', 2.6)}Valid</span><button class="qrb" data-scan="to" aria-label="Scan QR code">${ic(P.qr, 21, 'currentColor', 1.8)}</button></div>
   ${cs.length ? `<div class="recent"><span class="lbl">Contacts</span>${cs.map(c => `<button class="rc notr" data-rec="${esc(c.a)}">${c.k === 'evm' ? IDN(20, c.a) : ''}${esc(c.n)}</button>`).join('')}</div>` : ''}
@@ -2341,8 +2460,8 @@ V.send = () => { const n = curNet(), t = tokOf(n, S.tok), a = S.amt || '', cs = 
   <div class="err" id="toerr" style="padding-left:6px"></div>
   <div class="amt" style="margin-top:0"><div class="v ${a ? '' : 'empty'}" id="amtv" style="${amtFs(a)}">${a || '0'}</div>
     <button class="tokp" data-sheet="send">${TOKI(t, 24)}${t.s} ${ic(P.down, 14, '#8b93a6', 2.4)}</button>
-    <div class="av2">${solSpl ? (PREVIEW ? 'Solana token transfers arrive with the network release' : 'Solana token sends are coming soon') : !PREVIEW && !n.rpc.length ? `${n.name} sends open soon` : `Balance <span data-bal="${t.s}">—</span> ${t.s}${PREVIEW ? ' · signing only' : ''}`}</div></div>
-  <div class="sendpad">${!solSpl && (PREVIEW || n.rpc.length) ? `<div class="pct">${[25, 50, 75, 100].map(p => `<button data-pct="${p}" aria-label="Send ${p}%">${p}%</button>`).join('')}</div>` : ''}
+    <div class="av2">${!PREVIEW && !n.rpc.length ? `${n.name} sends open soon` : `Balance <span data-bal="${tid(t)}">—</span> ${t.s}${PREVIEW ? ' · signing only' : ''}`}</div></div>
+  <div class="sendpad">${PREVIEW || n.rpc.length ? `<div class="pct">${[25, 50, 75, 100].map(p => `<button data-pct="${p}" aria-label="Send ${p}%">${p}%</button>`).join('')}</div>` : ''}
   <div class="kp">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', 'del'].map(k => `<button data-k="${k}" aria-label="${k === 'del' ? 'Delete' : k}">${k === 'del' ? ic(P.del, 28) : k}</button>`).join('')}</div></div>${SHEET()}`,
   `<button class="btn" id="revGo" disabled>Review</button>`); };
 // la cantidad grande se reduce si no cabe en una linea
@@ -2355,8 +2474,9 @@ async function pctAmount(n, t, p, gas = 30000n, solKeep = 0n) { const me = addrO
     if (!t.native) return fmtFloor(await erc20Bal(n, t.a) * p / 100n, t.d);
     const bal = BigInt(await rpc(n, 'eth_getBalance', [me, 'latest'])), b = await evmTxBase(n, 'fast'), cap = bal - gas * b.maxFeePerGas * 3n / 2n;
     if (cap <= 0n) return null; const v = bal * p / 100n; return fmtFloor(v > cap ? cap : v, t.d); }
+  if (!t.native) { const src = await splSrc(n, t); return fmtFloor((src ? src.v : 0n) * p / 100n, t.d); }
   const bal = BigInt((await rpc(n, 'getBalance', [me])).value), cap = bal - SOLFEE - solKeep; if (cap <= 0n) return null;
-  let v = bal * p / 100n; if (v > cap) v = cap; const left = bal - v - SOLFEE; if (left > 0n && left < RENT) { v = bal - SOLFEE - RENT; if (v <= 0n) v = cap; }
+  const rent = await solRent(n); let v = bal * p / 100n; if (v > cap) v = cap; const left = bal - v - SOLFEE; if (left > 0n && left < rent) { v = bal - SOLFEE - rent; if (v <= 0n) v = cap; }
   return fmtFloor(v, 9); }
 
 function checks() { const n = curNet(), hist = txs().map(t => (t.to || '').toLowerCase()), to = (S.to || '').toLowerCase();
@@ -2373,7 +2493,8 @@ V.review = () => { const n = curNet(), t = tokOf(n, S.tok), ck = checks(); retur
   <div class="checks card"><div class="chh">${ic(P.shield, 18, '#5c9bff', 2)}<b>Security checks</b><span>${ck.filter(c => c.s === 'ok').length} of ${ck.length} passed</span></div>
     ${ck.map(c => `<div class="ck ${c.s === 'ok' ? 'ok' : 'wn'}">${c.s === 'ok' ? ic(P.chk, 15, '#5c9bff', 2.8) : ic(P.info, 15, '#f0b54a', 2.2)}<span>${c.t}</span></div>`).join('')}</div>
   ${n.kind === 'evm' && !PREVIEW ? `<div class="feeq card"><div class="fh"><b>Network fee</b><small id="feeAll">Estimating…</small></div><div class="sp3">${[['slow', 'Slow'], ['normal', 'Normal'], ['fast', 'Fast']].map(([k, lb]) => `<button data-speed="${k}" class="${(S.speed || 'normal') === k ? 'on' : ''}"><b>${lb}</b><small id="fee-${k}">…</small></button>`).join('')}</div><p class="fnote">Fast pays a higher fee so the network confirms it sooner. Slow is cheaper and can take longer.</p></div>` : ''}
-  <div class="kv card"><div>Network<b>${NDOT(n)} ${n.name}</b></div><div>Mode<b>${PREVIEW ? 'Sign only · not broadcast' : 'Sign and send'}</b></div></div>`,
+  <div class="kv card"><div>Network<b>${NDOT(n)} ${n.name}</b></div>${n.kind === 'sol' && !t.native ? '<div>Network fee<b id="splfee">Estimating…</b></div>' : ''}<div>Mode<b>${PREVIEW ? 'Sign only · not broadcast' : 'Sign and send'}</b></div></div>
+  ${n.kind === 'sol' && !t.native ? '<div id="splnote"></div>' : ''}`,
   `<div class="slide" id="slide" role="slider" aria-label="Slide to sign" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><span class="tx">Slide to sign</span><span class="ch">${ic(P.chev, 16, '#545c6e', 2.4)}${ic(P.chev, 16, '#8b93a6', 2.4)}</span><span class="kn" id="knob">${ic(P.face, 26, '#fff', 2)}</span></div>`); };
 
 const TXST = { pend: ['Pending', 'var(--warn)'], ok: ['Confirmed', 'var(--b2)'], fail: ['Failed', 'var(--bad)'], old: ['Not confirmed', 'var(--warn)'] };
@@ -2391,7 +2512,7 @@ const SWAP_ROUTER = n => n.kind === 'sol' ? 'Jupiter' : n.kyber ? 'KyberSwap' : 
 function swapPair() { const n = curNet(); const from = tokOf(n, S.sf || n.tokens[0].s); let to = tokOf(n, S.st || (n.tokens.find(t => t.s === 'USDC') || n.tokens[1] || n.tokens[0]).s); if (tid(to) === tid(from)) to = n.tokens.find(t => tid(t) !== tid(from)) || to; return { n, from, to }; }
 V.swap = () => { const { n, from, to } = swapPair(), a = S.samt || '', q = S.quote, can = !!SWAP_ROUTER(n) && n.tokens.length > 1; return SCREEN(`${NAV('Swap', 0, 'home')}
   <div class="nbar" style="justify-content:center;margin-top:2px">${NETPILL()}</div>
-  ${can ? `<div class="sw card"><div class="swl"><span>You pay</span><span>Balance <b data-bal="${from.s}">—</b></span></div>
+  ${can ? `<div class="sw card"><div class="swl"><span>You pay</span><span>Balance <b data-bal="${tid(from)}">—</b></span></div>
     <div class="swr"><div class="swv ${a ? '' : 'empty'}" id="samtv">${a || '0'}</div><button class="tokb" data-sheet="from">${TOKI(from, 28)}${from.s}${ic(P.down, 14, '#8b93a6', 2.4)}</button></div><div class="swu" id="susdIn">$0.00</div></div>
   <button class="flipb" id="flip" aria-label="Switch tokens">${ic(P.flip, 18, '#fff', 2.2)}</button>
   <div class="sw card"><div class="swl"><span>You receive</span><span id="qstate">${a ? 'Best price…' : 'Enter an amount'}</span></div>
@@ -2640,7 +2761,70 @@ function solTransferTx(fromPk, toPk, lamports, blockhash) {
   const msg = [1, 0, 1, ...cu16(3), ...fromPk, ...toPk, ...new Uint8Array(32), ...blockhash, ...cu16(1), 2, ...cu16(2), 0, 1, ...cu16(12), ...data];
   return new Uint8Array(msg);
 }
-const RENT = 890880n, SOLFEE = 5000n;   // minimo exento de renta de una cuenta de Solana y comision base
+const RENT = 890880n, SOLFEE = 5000n;   // minimo exento de renta de una cuenta de Solana (valor anterior, se usa si la red no responde) y comision base
+async function solRent(n) { if (!solRent.v) try { const v = BigInt(await rpc(n, 'getMinimumBalanceForRentExemption', [0])); if (v > 0n && v <= RENT) solRent.v = v; } catch (e) {} return solRent.v || RENT; }
+/* ---------- tokens de Solana (USDC y SPL): cuenta asociada del destinatario + TransferChecked; se simula antes de firmar ---------- */
+const SPL_T = 'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA', SPL_T22 = 'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb', SPL_ATA = 'ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL', SOL_SYS = '11111111111111111111111111111111';
+const e58 = b => ethers.encodeBase58(b);
+const ED_P = 2n ** 255n - 19n, edPow = (b, e) => { let r = 1n; b %= ED_P; while (e > 0n) { if (e & 1n) r = r * b % ED_P; b = b * b % ED_P; e >>= 1n; } return r; };
+function edOnCurve(k) {   // las direcciones de cuentas asociadas no pueden ser un punto de la curva ed25519
+  let y = 0n; for (let i = 31; i >= 0; i--) y = (y << 8n) | BigInt(i === 31 ? k[i] & 0x7f : k[i]); y %= ED_P;
+  const y2 = y * y % ED_P, d = (ED_P - 121665n) * edPow(121666n, ED_P - 2n) % ED_P, u = (y2 - 1n + ED_P) % ED_P, v = (d * y2 + 1n) % ED_P;
+  if (v === 0n) return u === 0n; const x2 = u * edPow(v, ED_P - 2n) % ED_P; return x2 === 0n || edPow(x2, (ED_P - 1n) / 2n) === 1n; }
+function solPda(seeds, prog) { const pb = b32(prog), tag = ethers.toUtf8Bytes('ProgramDerivedAddress');
+  for (let i = 255; i >= 0; i--) { const h = ethers.getBytes(ethers.sha256(ethers.concat([...seeds, new Uint8Array([i]), pb, tag]))); if (!edOnCurve(h)) return e58(h); } throw new Error('pda'); }
+const solAta = (owner, mint, tp) => solPda([b32(owner), b32(tp), b32(mint)], SPL_ATA);
+const u64le = v => { const b = new Uint8Array(8); new DataView(b.buffer).setBigUint64(0, BigInt(v), true); return b; };
+const rdU64 = (d, o) => d.length >= o + 8 ? new DataView(d.buffer, d.byteOffset).getBigUint64(o, true) : 0n;
+const accBytes = a => a && a.data ? ethers.getBytes(ethers.decodeBase64(Array.isArray(a.data) ? a.data[0] : a.data)) : new Uint8Array(0);
+const sameB = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+const isTokAcct = (a, tp, mint, owner) => { const d = accBytes(a); return a && a.owner === tp && d.length >= 165 && sameB(d.slice(0, 32), b32(mint)) && sameB(d.slice(32, 64), b32(owner)) ? d : null; };
+function solCompile(payer, ixs, bh) {   // mensaje legacy: firmantes con escritura, firmantes de solo lectura, cuentas con escritura y cuentas de solo lectura
+  const M = new Map(), add = (a, sg, w) => { const m = M.get(a) || { a, s: false, w: false }; m.s = m.s || sg; m.w = m.w || w; M.set(a, m); };
+  add(payer, true, true); ixs.forEach(ix => { ix.k.forEach(([a, sg, w]) => add(a, sg, w)); add(ix.p, false, false); });
+  const rest = [...M.values()].slice(1), grp = (sg, w) => rest.filter(m => m.s === sg && m.w === w), keys = [M.get(payer), ...grp(true, true), ...grp(true, false), ...grp(false, true), ...grp(false, false)], idx = a => keys.findIndex(m => m.a === a);
+  const out = [keys.filter(m => m.s).length, keys.filter(m => m.s && !m.w).length, keys.filter(m => !m.s && !m.w).length, ...cu16(keys.length)];
+  keys.forEach(m => out.push(...b32(m.a))); out.push(...bh, ...cu16(ixs.length));
+  ixs.forEach(ix => out.push(idx(ix.p), ...cu16(ix.k.length), ...ix.k.map(([a]) => idx(a)), ...cu16(ix.d.length), ...ix.d));
+  return new Uint8Array(out); }
+async function splSrc(n, t) {   // tu cuenta con mas saldo de este token (normalmente la asociada)
+  const me = S.sol, c = [SPL_T, SPL_T22].map(tp => [tp, solAta(me, t.mint, tp)]); let best = null;
+  const r = await rpc(n, 'getMultipleAccounts', [c.map(x => x[1]), { encoding: 'base64', commitment: 'confirmed' }]);
+  r.value.forEach((a, i) => { const d = isTokAcct(a, c[i][0], t.mint, me); if (d && (!best || rdU64(d, 64) > best.v)) best = { a: c[i][1], tp: c[i][0], d, v: rdU64(d, 64) }; });
+  if (!best || !best.v) try { const L = await rpc(n, 'getTokenAccountsByOwner', [me, { mint: t.mint }, { encoding: 'base64', commitment: 'confirmed' }]);
+    for (const x of (L && L.value) || []) { const tp = x.account && x.account.owner, d = isTokAcct(x.account, tp, t.mint, me); if (d && (tp === SPL_T || tp === SPL_T22) && (!best || rdU64(d, 64) > best.v)) best = { a: x.pubkey, tp, d, v: rdU64(d, 64) }; } } catch (e) {}
+  return best; }
+async function splPlan(n, t, to, amt) {   // revisa el token, las dos cuentas y el saldo, y arma las instrucciones
+  const me = S.sol, mint = t.mint;
+  const r = await rpc(n, 'getMultipleAccounts', [[mint, to, me], { encoding: 'base64', commitment: 'confirmed' }]), [mA, toA, meA] = r.value, tp = mA && mA.owner;
+  if (!mA || (tp !== SPL_T && tp !== SPL_T22)) throw new UErr(`Couldn't find ${t.s} on Solana. Try again in a minute.`);
+  const md = accBytes(mA); if (md.length < 46 || md[44] !== t.d || md[45] !== 1) throw new UErr(`The ${t.s} token data doesn't match. Stopped for your safety.`);
+  if (toA && (toA.owner === SPL_T || toA.owner === SPL_T22 || toA.executable)) throw new UErr('This address is a token account or a program, not a wallet. Ask for their main Solana address.');
+  const src = await splSrc(n, t); if (!src || src.tp !== tp || src.v < amt) throw new UErr(`Not enough ${t.s} for this amount.`);
+  if (src.d[108] === 2) throw new UErr(`Your ${t.s} is frozen by its issuer and can't be sent.`);
+  const dst = solAta(to, mint, tp), dr = await rpc(n, 'getMultipleAccounts', [[dst], { encoding: 'base64', commitment: 'confirmed' }]), dA = dr.value[0], dd = dA ? isTokAcct(dA, tp, mint, to) : null;
+  if (dA && !dd) throw new UErr("The recipient's token account doesn't match. Stopped for your safety.");
+  if (dd && dd[108] === 2) throw new UErr(`The recipient's ${t.s} account is frozen by its issuer.`);
+  const ixs = []; if (!dA) ixs.push({ p: SPL_ATA, k: [[me, true, true], [dst, false, true], [to, false, false], [mint, false, false], [SOL_SYS, false, false], [tp, false, false]], d: new Uint8Array([1]) });
+  ixs.push({ p: tp, k: [[src.a, false, true], [mint, false, false], [dst, false, true], [me, true, false]], d: new Uint8Array([12, ...u64le(amt), t.d]) });
+  return { tp, src: src.a, pre: src.v, dst, to, newAcct: !dA, ixs, lam: meA ? BigInt(meA.lamports) : 0n }; }
+async function splSim(n, t, p, amt, txb) {   // solo sale lo que pediste; tus cuentas siguen siendo tuyas
+  const NOCHK = "Couldn't check the transfer right now. Try again in a minute.", bad = () => { throw new UErr('Unexpected transfer. Stopped for your safety.'); }; let r;
+  if (p.lam < SOLFEE) throw new UErr('Not enough SOL for the network fee.');
+  try { r = await rpc(n, 'simulateTransaction', [ethers.encodeBase64(txb), { encoding: 'base64', sigVerify: false, replaceRecentBlockhash: true, commitment: 'confirmed', accounts: { encoding: 'base64', addresses: [S.sol, p.src, p.dst] } }]); } catch (e) { throw new UErr(NOCHK); }
+  const v = r && r.value; if (!v) throw new UErr(NOCHK);
+  if (v.err) { const x = JSON.stringify(v.err) + ' ' + (v.logs || []).join(' ');
+    throw new UErr(/InsufficientFunds|insufficient lamports|Custom":1\b/.test(x) ? (p.newAcct ? `Not enough SOL. Sending ${t.s} to this address also opens its ${t.s} account (about 0.0021 SOL, paid once).` : 'Not enough SOL for the network fee.') : 'This transfer would fail on the network right now. Try again later.'); }
+  const [ma, sa, da] = v.accounts || []; if (!ma || !sa || !da) bad();
+  const sd = accBytes(sa), dd = accBytes(da), me = b32(S.sol);
+  if (ma.owner !== SOL_SYS || sd.length < 165 || dd.length < 165 || !sameB(sd.slice(32, 64), me) || !sameB(dd.slice(32, 64), b32(p.to))) bad();
+  if (p.src !== p.dst && p.pre - rdU64(sd, 64) > amt) bad();
+  const cost = BigInt(v.fee || SOLFEE) + (p.newAcct ? BigInt(da.lamports) : 0n);   // comision y, si hace falta, la cuenta del destinatario (≈0.002 SOL)
+  if (cost > 10000000n || p.lam - BigInt(ma.lamports) > cost + 5000000n) bad();
+  return cost; }
+async function splTx(n, t, to, amount) { const amt = toUnits(amount, t.d); if (amt <= 0n) throw new UErr('Enter an amount');
+  const p = await splPlan(n, t, to, amt), msg = solCompile(S.sol, p.ixs, await solBlockhash(n)), cost = await splSim(n, t, p, amt, new Uint8Array([...cu16(1), ...new Uint8Array(64), ...msg]));
+  return { p, msg, cost }; }
 async function solSend(n, txb) { const sig = await rpc(n, 'sendTransaction', [ethers.encodeBase64(txb), { encoding: 'base64', preflightCommitment: 'confirmed', maxRetries: 5 }]); return sig; }
 async function signSend() {
   const n = curNet(), t = tokOf(n, S.tok), amount = S.amt; let hash;
@@ -2655,12 +2839,16 @@ async function signSend() {
     if (!PREVIEW) await sendRaw(n, raw);
     S.lastEvm = { nonce: fee.nonce, maxFee: String(fee.maxFeePerGas), tip: String(fee.maxPriorityFeePerGas), gas: String(gasLimit), txTo: tx.to, txVal: String(tx.value || 0n), txData: tx.data || '0x' };
   } else { S.lastEvm = null;
-    if (!t.native || !S.solSk) throw new Error('sol-token');
+    if (!S.solSk) throw new UErr('Unlock the wallet first.');
+    if (!t.native) { const { msg } = await splTx(n, t, S.to, amount), sig = SWSOL.sign(msg, S.solSk); hash = e58(sig);
+      if (!PREVIEW) await solSend(n, new Uint8Array([...cu16(1), ...sig, ...msg]));
+      return { hash, to: S.to, amount, token: t.s, net: n.name, netId: n.id, kind: 'send', time: Date.now(), st: PREVIEW ? undefined : 'pend' }; }
     const lam = ethers.parseUnits(amount, 9);
     if (!PREVIEW) { const [mine, theirs] = await Promise.all([rpc(n, 'getBalance', [S.sol]), rpc(n, 'getBalance', [S.to])]); const have = BigInt(mine.value), left = have - lam - SOLFEE;
       if (left < 0n) throw new UErr('Not enough SOL for the amount and the network fee.');
-      if (left > 0n && left < RENT) throw new UErr('Keep at least 0.00089 SOL in your wallet, or send everything minus the fee.');
-      if (BigInt(theirs.value) === 0n && lam < RENT) throw new UErr('A new Solana address needs at least 0.00089 SOL.'); }
+      const rent = await solRent(n), rs = String(Math.ceil(Number(rent) / 1e4) / 1e5);   // redondeado hacia arriba: 0.00066
+      if (left > 0n && left < rent) throw new UErr(`Keep at least ${rs} SOL in your wallet, or send everything minus the fee.`);
+      if (BigInt(theirs.value) === 0n && lam < rent) throw new UErr(`A new Solana address needs at least ${rs} SOL.`); }
     const msg = solTransferTx(b32(S.sol), b32(S.to), lam, await solBlockhash(n)), sig = SWSOL.sign(msg, S.solSk);
     hash = ethers.encodeBase58(sig);
     if (!PREVIEW) await solSend(n, new Uint8Array([...cu16(1), ...sig, ...msg]));
@@ -2781,6 +2969,12 @@ function bindMulti() {
     const paint = r => { for (const k of ['slow', 'normal', 'fast']) { const e = $app.querySelector('#fee-' + k); if (e) e.textContent = r ? (p ? fmtUsd(r[k] * p.usd) : fmtAmt(r[k]) + ' ' + n.native) : '—'; } const a = $app.querySelector('#feeAll'); if (a) a.textContent = r ? `≈ ${fmtAmt(r[S.speed || 'normal'])} ${n.native}` : 'Estimate unavailable'; };
     feeQuote(n, t, S.amt, S.to).then(r => { S.feeQ = r; if (S.view === 'review') paint(r); }).catch(() => paint(null)); if (!p) loadPrices();
     qa('[data-speed]').forEach(b => b.addEventListener('click', () => { S.speed = b.dataset.speed; qa('[data-speed]').forEach(x => x.classList.toggle('on', x === b)); const a = $app.querySelector('#feeAll'); if (a && S.feeQ) a.textContent = `≈ ${fmtAmt(S.feeQ[S.speed])} ${n.native}`; })); }
+  if (S.view === 'review' && $app.querySelector('#splfee')) { const n = curNet(), t = tokOf(n, S.tok), k = S.to + '|' + S.amt + '|' + tid(t);
+    const paint = (r, e) => { const f = $app.querySelector('#splfee'), nt = $app.querySelector('#splnote'); if (!f || S.view !== 'review') return;
+      if (e) { f.textContent = '—'; if (nt) nt.innerHTML = `<div class="warn">${ic(P.warn, 17, '#f0b54a')}<span>${esc(errMsg(e, "Couldn't check the transfer right now. Try again in a minute."))}</span></div>`; return; }
+      f.textContent = `${fmtAmt(ethers.formatUnits(r.cost, 9))} SOL`; if (nt) nt.innerHTML = r.p.newAcct ? `<p class="fnote">This address has no ${t.s} account yet. The fee includes opening it, paid once.</p>` : ''; };
+    if (S.splChk && S.splChk.k === k && Date.now() - S.splChk.at < 30000) paint(S.splChk.r);
+    else splTx(n, t, S.to, S.amt).then(r => { S.splChk = { k, r, at: Date.now() }; paint(r); }).catch(e => { S.splChk = null; paint(null, e); }); }
   qa('[data-bump]').forEach(b => b.addEventListener('click', () => onBump(b)));
   wcBind(); if (S.wallet && !['wcprop', 'wcreq'].includes(S.view)) wcResume();
   qa('[data-hscan]').forEach(b => b.addEventListener('click', () => openScan(scanText)));
@@ -2815,7 +3009,7 @@ function bindMulti() {
   const to = q('#to');
   if (to && S.view === 'send') { const n = curNet(), t = tokOf(n, S.tok);
     const chk = () => { S.to = to.value.trim(); const ok = validTo(n, S.to); q('#valid').hidden = !ok; q('#toerr').textContent = S.to && !ok ? (n.kind === 'sol' ? 'This is not a valid Solana address.' : 'This is not a valid address for ' + n.name + '.') : '';
-      q('#idn').innerHTML = IDN(38, ok ? S.to : ''); const cc = ok && contactOf(S.to), cn = q('#cnm'); if (cn) cn.textContent = cc ? ' · ' + cc.n : ''; q('#revGo').disabled = !(ok && +S.amt > 0) || (n.kind === 'sol' && !t.native) || (!PREVIEW && !n.rpc.length); };
+      q('#idn').innerHTML = IDN(38, ok ? S.to : ''); const cc = ok && contactOf(S.to), cn = q('#cnm'); if (cn) cn.textContent = cc ? ' · ' + cc.n : ''; q('#revGo').disabled = !(ok && +S.amt > 0) || (!PREVIEW && !n.rpc.length); };
     to.addEventListener('input', chk); to.addEventListener('paste', () => setTimeout(chk, 0)); chk();
     qa('[data-k]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.k; let a = S.amt || '';
       if (k === 'del') a = a.slice(0, -1); else if (k === '.') { if (!a.includes('.')) a = (a || '0') + '.'; } else if (a.replace('.', '').length < 12) { const d = a.split('.')[1]; if (!(d && d.length >= Math.min(8, t.d))) a = (a === '0' ? '' : a) + k; }
@@ -3030,6 +3224,36 @@ function bind() {
         S.name = (q('#wname') && q('#wname').value.trim().slice(0, 24)) || 'Account 1'; store.set('name', S.name); S.since = Date.now(); store.set('since', S.since); S.backed = S.mode === 'import' ? 'imported' : 'confirmed'; store.set('backed', S.backed); store.set('accts', JSON.stringify([{ i: 0, name: S.name, addr: S.draft.address, sol: '' }])); store.set('acct', '0'); S.seed = seedOf(S.draft.mnemonic); useAcct(0); S.draft = null; armLock(); go('ready');
       } catch (e) { btn.disabled = false; btn.textContent = 'Create wallet'; q('#pwerr').textContent = 'Could not encrypt the wallet on this device. Try again.'; } });
   }
+  // cambiar la contrasena: se descifra con la actual, se cifra con la nueva y se comprueba antes de guardar
+  const cp0 = q('#cp0'), cp1 = q('#cp1'), cp2 = q('#cp2');
+  if (cp1 && S.view === 'chpw') { const upd = () => { const p = cp1.value, st = strength(p), cols = ['', '#ff6b5c', '#f0b54a', '#5c9bff', '#1569ff'], er = q('#cperr');
+      qa('#meter i').forEach((m, i) => m.style.background = i < st ? cols[st] : '');
+      q('#slabel').textContent = p ? ['Too short', 'Weak', 'Fair', 'Strong', 'Very strong'][st] : '—';
+      const R = { len: p.length >= 12, mix: /[A-Za-z]/.test(p) && /\d/.test(p), case: /[A-Z]/.test(p) && /[a-z]/.test(p), sym: /[^A-Za-z0-9]/.test(p) };
+      qa('#reqs span').forEach(e => e.classList.toggle('on', R[e.dataset.r]));
+      const same = PWOK(p) && p === cp2.value, ok = same && !!cp0.value && p !== cp0.value; q('#cpGo').disabled = !ok; q('#match').hidden = !same;
+      er.textContent = p.length >= 12 && !R.mix ? 'Add letters and numbers.' : p.length >= 12 && !PWOK(p) ? 'Too simple: avoid repeating the same characters.' : cp2.value && p !== cp2.value ? 'The passwords do not match.' : same && p === cp0.value ? 'The new password must be different from the current one.' : ''; };
+    [cp0, cp1, cp2].forEach(i => i.addEventListener('input', upd));
+    const doCp = async e => { if (e) e.preventDefault(); const btn = q('#cpGo'), pr = q('#cprog'), er = q('#cperr'), old = cp0.value, nw = cp1.value;
+      if (btn.disabled || !PWOK(nw) || nw !== cp2.value || !old || nw === old) return; btn.disabled = true; pr.hidden = false; er.textContent = ''; [cp0, cp1, cp2].forEach(i => i.disabled = true);
+      const bar = (a, b, lb) => p => { const v = a + (b - a) * p; pr.firstChild.style.width = (v * 100).toFixed(0) + '%'; btn.textContent = `${lb} ${(v * 100).toFixed(0)}%`; };
+      const fail = m => { btn.disabled = false; btn.textContent = 'Change password'; pr.hidden = true; [cp0, cp1, cp2].forEach(i => i.disabled = false); er.textContent = m; };
+      const vault = store.get('vault'); let w;
+      try { w = await ethers.Wallet.fromEncryptedJson(vault, old, bar(0, .34, 'Checking…')); } catch (x) { fail('The current password is wrong.'); cp0.focus(); return; }
+      try { if (!w.mnemonic) throw new Error('nomn'); const json = await w.encrypt(nw, bar(.34, .67, 'Encrypting…')), chk = await ethers.Wallet.fromEncryptedJson(json, nw, bar(.67, 1, 'Verifying…'));
+        if (chk.address !== w.address || !chk.mnemonic || chk.mnemonic.phrase !== w.mnemonic.phrase) throw new Error('verify');
+        if (store.get('vault') !== vault) throw new Error('changed');
+        const b = BIO.get(); store.set('vault', json); if (b) BIO.off();
+        if (b) { S.cpBio = { pw: nw, id: b.id, salt: b.salt }; render(); return; }
+        S.dir = 'back'; go('security'); toast('Password changed'); }
+      catch (x) { console.warn('[wallet] chpw', x); fail("Couldn't change the password on this device. Your current password still works."); } };
+    on('#cpForm', 'submit', doCp); on('#cpGo', 'click', doCp); }
+  if (S.view === 'chpw' && S.cpBio) {
+    on('#cpBio', 'click', async () => { const b = q('#cpBio'), er = q('#cperr'), t = S.cpBio; if (!t || b.disabled) return; b.disabled = true; er.textContent = '';
+      try { const out = await BIO.prf(b64d(t.id), b64d(t.salt)); await BIO.save(t.pw, b64d(t.id), b64d(t.salt), out); S.cpBio = null; S.dir = 'back'; go('security'); toast(`Password changed. ${BIOCAP} unlock is on`); }
+      catch (x) { b.disabled = false; er.textContent = bioErr(x); } });
+    on('#cpSkip', 'click', () => { S.cpBio = null; S.dir = 'back'; go('security'); toast(`Password changed. ${BIOCAP} is off; you can turn it on again here.`); }); }
+  if (S.view !== 'chpw') S.cpBio = null;
   // desbloquear
   const doUnlock = async (e, viaBio) => { if (e) e.preventDefault(); const pw = viaBio || q('#upw').value, pr = q('#uprog'), btn = viaBio ? q('#bGo') : q('#uGo'), er = q('#uerr'), lbl = btn.innerHTML;
     if (!pw) { er.textContent = 'Enter your password.'; const u = q('#upw'); u.focus(); u.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; } btn.disabled = true; pr.hidden = false; er.textContent = '';
