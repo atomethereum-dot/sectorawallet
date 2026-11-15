@@ -802,6 +802,10 @@ body{letter-spacing:-.006em}
 .acts4.mm + .mmc{margin-top:14px}
 .mmc .mmi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--b);flex:none}
 .mmc .mmi.alt{background:var(--bg);color:var(--tx)}
+.mmc .mmi.buyi{background:none;border-radius:50%;overflow:hidden}
+.mmc .buyp{flex:none;height:34px;padding:0 16px;border-radius:99px;background:var(--b);color:#fff;font-weight:600;font-size:14px;display:grid;place-items:center}.mmc .buyp svg{display:none}
+.mmc.buy b{white-space:nowrap}
+@media (max-width:380px){.mmc .buyp{width:34px;padding:0}.mmc .buyp span{display:none}.mmc .buyp svg{display:block}}
 .mmc .t{flex:1;min-width:0}
 .mmc b{display:block;font-weight:500;font-size:15.5px;letter-spacing:-.01em}
 .mmc small{display:block;color:var(--mu);font-size:13.5px;margin-top:3px;line-height:1.35}
@@ -1931,6 +1935,7 @@ V.home = () => { const sc = sec(), n = curNet(); return SCREEN(`<div class="top 
   <div class="hero"><div class="hcap">Total · all networks</div><div class="hbal na" id="netBal">—</div><div class="hchg" id="netChg"></div>
     <div class="hsub">${NETPILL()}<span class="sync" id="syncChip"><span class="dot off"></span>Offline</span></div></div>
   <div class="acts4 mm"><button data-go="send">${ic(P.send, 24, 'currentColor', 1.7)}<span>Send</span></button><button data-go="receive">${ic(P.recv, 24, 'currentColor', 1.7)}<span>Receive</span></button><button data-go="swap">${ic(P.swap, 24, 'currentColor', 1.7)}<span>Swap</span></button><button data-go="bridge">${ic(P.bridge, 24, 'currentColor', 1.7)}<span>Bridge</span></button><button data-go="security">${ic(P.shield, 24, 'currentColor', 1.7)}<span>Security</span></button></div>
+  <button class="mmc buy" data-buysect="1"><span class="mmi buyi">${TOKI(tokOf(NETS.eth, 'SECT'), 44)}</span><span class="t"><b>Buy SECT</b><small>Swap ETH for SECT on Ethereum in two taps</small></span><span class="buyp"><span>Buy</span>${ic(P.chev, 16, '#fff', 2.4)}</span></button>
   ${!STANDALONE() && !store.get('instHide') ? `<div class="mmc inst"><button class="instgo" data-install="1"><span class="mmi">${ic(P.import, 22, '#fff', 1.8)}</span><span class="t"><b>Install the app</b><small>Add Sectora to your home screen. It opens full screen, like an app.</small></span></button><button class="instx" data-insthide="1" aria-label="Hide">${ic('<path d="M6 6l12 12M18 6L6 18"/>', 16, 'currentColor', 2)}</button></div>` : ''}
   <button class="mmc" data-go="security"><span class="mmi">${ic(P.shield, 22, '#fff', 1.8)}</span><span class="t"><b>${sc.score === sc.total ? 'Your wallet is protected' : 'Improve your protection'}</b><small>${sc.score} of ${sc.total} security checks passed</small><span class="segs">${sc.items.map(i => `<i class="${i.ok ? 'on' : ''}"></i>`).join('')}</span></span>${ic(P.chev, 18, 'currentColor', 1.8)}</button>
   <button class="mmc" data-go="assets"><span class="mmi alt">${ic(P.rwa, 22, 'currentColor', 1.7)}</span><span class="t"><b>Tokenize real-world assets</b><small>In development · launches with SectoraEVM</small></span>${ic(P.chev, 18, 'currentColor', 1.8)}</button>
@@ -1940,6 +1945,8 @@ V.home = () => { const sc = sec(), n = curNet(); return SCREEN(`<div class="top 
   <div class="note" style="margin-top:14px" id="offNote" ${!PREVIEW && n.rpc.length ? 'hidden' : ''}>${ic(P.info, 16, '#f0b54a')}<span>${n.rpc.length ? (PREVIEW ? 'Balances load from the network. This private preview runs offline, so they show once the wallet is online.' : "Couldn't reach the network right now. Balances update when the connection is back.") : (PREVIEW ? 'Robinhood Chain support is ready; its network connection is configured at launch.' : 'Robinhood Chain connection opens soon. Balances and sends will show here.')}</span></div>
   ${TABS('home')}${SHEET()}`, '', 'has-tabs'); };
 
+function buySect() { if (S.net !== 'eth') { S.net = 'eth'; store.set('net', 'eth'); S.tok = null; S.bf = null; S.bamt = ''; S.bq = null; S.to = ''; S.amt = ''; }
+  S.sheet = null; S.sf = 'ETH'; S.st = 'SECT'; S.samt = ''; S.quote = null; S.dir = 'fwd'; go('swap'); }
 /* ---------- detalle de un token: precio en vivo, grafico real, saldo y movimientos ---------- */
 const RNG = { '1D': [1, 'Today'], '1W': [7, 'Past week'], '1M': [30, 'Past month'], '3M': [90, 'Past 3 months'], '1Y': [365, 'Past year'] };
 const GTNET = { ethereum: 'eth', 'binance-smart-chain': 'bsc', solana: 'solana' };
@@ -3185,6 +3192,8 @@ function render() {
 }
 function bind() {
   const q = s => $app.querySelector(s), qa = s => $app.querySelectorAll(s), on = (s, ev, fn) => { const e = q(s); if (e) e.addEventListener(ev, fn); return e; };
+  qa('[data-buysect]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); buySect(); }));
+  if (S.buyIntent && S.wallet && S.view === 'home') { S.buyIntent = false; setTimeout(buySect, 350); }   // enlace getsectora.app/?buy=sect
   qa('[data-go]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); const v = b.dataset.go; if (b.dataset.mode) S.mode = b.dataset.mode; S.dir = b.getAttribute('aria-label') === 'Back' ? 'back' : 'fwd';
     if (v === 'rules') S.rulesOk = [false, false, false];
     if (S.view === 'welcome' && (v === 'rules' || v === 'import')) return zoomTo(v);   // los dos botones de la portada lanzan la animacion del logo
@@ -3498,7 +3507,7 @@ const INSTSHEET = () => { const st = (i, t, d) => `<div class="ist"><span class=
     ${BIP ? `<p class="ilead">One tap. Sectora opens from your home screen, full screen, like any app.</p><button class="btn ione" data-instnow="1">${ic(P.import, 20, '#fff', 2)}Install Sectora</button>` : `<p class="ilead">Preparing the installer…</p><div class="iwait"><i></i></div>`}
     ${keep}<button class="btn sec igot" data-close="1">Not now</button></div>`;
   return `<div class="sbg" data-close="1"></div>${ptr ? `<button type="button" class="ipoint ${ptr}" id="ipoint">${ptr === 'up' ? `<span>${tip}</span>${ic('<path d="M7 17L17 7M9 7h8v8"/>', 22, '#fff', 2.4)}` : `<span>${tip}</span>${ic('<path d="M12 5v14M6 13l6 6 6-6"/>', 22, '#fff', 2.4)}`}</button>` : ''}<div class="bsheet" role="dialog" aria-label="Install the app"><div class="grab"></div><div class="ish">${LOGO(52)}<div><h3>Install Sectora Wallet</h3><small>${IOSDEV ? 'iPhone and iPad' : ANDROID ? 'Android' : 'Computer'}</small></div></div><p class="ilead">${lead}</p>${M.join('')}${keep}<button class="btn sec igot" data-close="1">Got it</button></div>`; };
-(async function start() { try { const u = new URLSearchParams(location.search); if (u.has('install')) { S.instAsk = true; history.replaceState(null, '', location.pathname); } } catch (e) {} await loadLang(LANG); if (window.ethers) return go('boot'); let n = 0; render(); const t = setInterval(() => { if (window.ethers || ++n > 60) { clearInterval(t); go('boot'); } }, 150); })();
+(async function start() { try { const u = new URLSearchParams(location.search); if (u.has('install')) { S.instAsk = true; history.replaceState(null, '', location.pathname); } if ((u.get('buy') || '').toLowerCase() === 'sect') { S.buyIntent = true; history.replaceState(null, '', location.pathname); } } catch (e) {} await loadLang(LANG); if (window.ethers) return go('boot'); let n = 0; render(); const t = setInterval(() => { if (window.ethers || ++n > 60) { clearInterval(t); go('boot'); } }, 150); })();
 })();
 </script>
 
