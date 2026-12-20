@@ -1852,13 +1852,30 @@ async function loadPrices(force) {
   paintBalances();
 }
 function loadAll(force) { NET_ORDER.map(k => NETS[k]).filter(n => n.rpc.length && addrOf(n)).forEach(n => loadBalances(force, n)); }
-async function loadBalances(force, nArg) {
+/* ---------- saldo mas rapido: todas las monedas de una red EVM en una sola llamada (Multicall3, mismo contrato en Ethereum y BNB Chain).
+   Si algo falla, se usa el metodo de siempre (una llamada por moneda), asi que el resultado es el mismo. ---------- */
+const MCA = '0xcA11bde05977b3631167028862bE2a173976CA11';
+const MCI = () => MCI.v || (MCI.v = new ethers.Interface(['function aggregate3((address target,bool allowFailure,bytes callData)[] calls) payable returns ((bool success,bytes returnData)[] returnData)', 'function getEthBalance(address addr) view returns (uint256 balance)']));
+async function mcBal(n, me, T) {
+  const I = MCI(), data = '0x70a08231' + me.slice(2).toLowerCase().padStart(64, '0');
+  const calls = T.map(t => t.native ? { target: MCA, allowFailure: true, callData: I.encodeFunctionData('getEthBalance', [me]) } : { target: t.a, allowFailure: true, callData: data });
+  const res = I.decodeFunctionResult('aggregate3', await rpc(n, 'eth_call', [{ to: MCA, data: I.encodeFunctionData('aggregate3', [calls]) }, 'latest']))[0];
+  if (!res || res.length !== T.length) throw new Error('mc');
+  const o = {};
+  T.forEach((t, i) => { const ok = res[i][0], r = res[i][1];
+    if (ok && typeof r === 'string' && r.length >= 66) o[tid(t)] = ethers.formatUnits(BigInt(r.slice(0, 66)), t.d);
+    else if (t.custom) o[tid(t)] = '0'; else throw new Error('mc-token'); });
+  return o;
+}
+async function loadBalances(force, nArg, quiet) {
   const n = nArg || curNet(), key = n.id; S.bal = S.bal || {}; S.balSt = S.balSt || {};
   if (!force && S.balSt[key] === 'ok' && Date.now() - (S.balAt?.[key] || 0) < 30000) return;
-  S.balSt[key] = 'loading'; paintBalances();
+  if (!(quiet && S.bal[key] && S.balSt[key] === 'ok')) { S.balSt[key] = 'loading'; paintBalances(); }   // refresco silencioso: se queda el saldo visible hasta que llega el nuevo
   try {
     const out = {}, me = addrOf(n);
-    if (n.kind === 'evm') {
+    let mc = null; if (n.kind === 'evm') { try { mc = await mcBal(n, me, toks(n)); } catch (e) { mc = null; } }
+    if (mc) Object.assign(out, mc);
+    else if (n.kind === 'evm') {
       for (const t of toks(n)) {
         if (t.native) out[tid(t)] = ethers.formatUnits(BigInt(await rpc(n, 'eth_getBalance', [me, 'latest'])), t.d);
         else { const data = '0x70a08231' + me.slice(2).toLowerCase().padStart(64, '0'); try { out[tid(t)] = ethers.formatUnits(BigInt(await rpc(n, 'eth_call', [{ to: t.a, data }, 'latest'])), t.d); } catch (e) { if (!t.custom) throw e; out[tid(t)] = '0'; } }
@@ -1872,12 +1889,30 @@ async function loadBalances(force, nArg) {
   } catch (e) { S.balSt[key] = 'off'; }
   paintBalances();
 }
+/* ---------- saldo al instante tras un swap: mientras se confirma, el saldo en pantalla ya resta lo que sale y suma lo que llega.
+   Solo se usa para mostrar (los controles de saldo de envio y swap siguen leyendo la red), no se guarda, y al confirmarse
+   (o fallar) se borra y se lee el saldo real de la red. ---------- */
+const PADJ = {};
+function pendSwap(rec, sp, samt, q) {
+  if (!rec || rec.st !== 'pend' || !sp || !q || !q.ok) return;
+  const a = Number(samt), o = Number(q.out); if (!(a > 0) || !(o > 0) || !isFinite(a) || !isFinite(o)) return;
+  const d = {}; d[tid(sp.from)] = -a; d[tid(sp.to)] = (d[tid(sp.to)] || 0) + o;
+  PADJ[rec.hash] = { net: sp.n.id, d, at: Date.now() }; paintBalances();
+}
+function pendClear(hs) { let any = false; for (const h of hs) if (h && PADJ[h]) { delete PADJ[h]; any = true; } return any; }
+function balView(id) {
+  const b = (S.bal || {})[id]; if (!b) return b;
+  const L = Object.entries(PADJ).filter(([h, p]) => { if (Date.now() - p.at > 15 * 60e3) { delete PADJ[h]; return false; } return p.net === id; });
+  if (!L.length) return b;
+  const o = { ...b }; for (const [, p] of L) for (const k in p.d) if (k in o) o[k] = String(Math.max(0, Number(o[k] || 0) + p.d[k]));
+  return o;
+}
 function paintBalances() {
-  const n = curNet(), st = (S.balSt || {})[n.id], b = (S.bal || {})[n.id] || {};
+  const n = curNet(), st = (S.balSt || {})[n.id], b = balView(n.id) || {};
   $app.querySelectorAll('[data-bal]').forEach(e => { const v = b[e.dataset.bal]; e.textContent = st === 'ok' ? fmtAmt(v) : st === 'loading' ? '···' : '—'; e.classList.toggle('na', st !== 'ok'); });
   const c = $app.querySelector('#syncChip'); if (c) c.innerHTML = st === 'ok' ? '<span class="dot"></span>Synced' : st === 'loading' ? '<span class="dot off"></span>Syncing…' : !PREVIEW && !n.rpc.length ? '<span class="dot off"></span>Soon' : '<span class="dot off"></span>Offline';
   let tot = 0, prev = 0, miss = false, part = false, anyOk = false;   // total de todas las redes (sin tokens ocultos)
-  for (const k of NET_ORDER) { const nn = NETS[k]; if (!nn.rpc.length || !addrOf(nn)) continue; const s2 = (S.balSt || {})[k], b2 = (S.bal || {})[k];
+  for (const k of NET_ORDER) { const nn = NETS[k]; if (!nn.rpc.length || !addrOf(nn)) continue; const s2 = (S.balSt || {})[k], b2 = balView(k);
     if (!b2 || s2 === 'off') { if (s2 === 'off') part = true; continue; } anyOk = true;   // al refrescar se usa el ultimo saldo para que el total no parpadee
     for (const t of visToks(nn)) { const amt = Number(b2[tid(t)] || 0), p = pxOf(nn, t);
       if (amt > 0) { if (p) { tot += amt * p.usd; prev += p.ch !== null ? amt * p.usd / (1 + p.ch / 100) : amt * p.usd; } else miss = true; } } }
@@ -2967,10 +3002,16 @@ async function txState(t) { const n = NETS[t.netId]; if (!n || !n.rpc.length) re
   return !v ? 'pend' : v.err ? 'fail' : (v.confirmationStatus === 'confirmed' || v.confirmationStatus === 'finalized') ? 'ok' : 'pend'; }
 let tracking = false;
 async function trackPending() { if (PREVIEW || tracking) return; tracking = true;
-  try { for (let i = 0; i < 120; i++) { const pend = txs().filter(t => t.st === 'pend' && Date.now() - t.time < 15 * 60e3).slice(0, 6); if (!pend.length) break;
+  try { let t0 = Date.now(), nw = 0; while (Date.now() - t0 < 480e3) { const pend = txs().filter(t => t.st === 'pend' && Date.now() - t.time < 15 * 60e3).slice(0, 6); if (!pend.length) break;
+      nw = Math.max(0, ...pend.map(t => Number(t.time) || 0)); if (nw > t0) t0 = nw;   // una transaccion nueva tiene sus 8 minutos completos de seguimiento
       for (const t of pend) { let st = null; try { st = await txState(t); } catch (e) {} if (st && st !== 'pend') { const L = txs(), x = L.find(y => y.hash === t.hash); if (x) { x.st = st; if (t._h && t._h !== x.hash) { x.hash = t._h; if (x.kind === 'cancel') x.kind = 'send'; } store.set('txs', JSON.stringify(L)); }
+          balAfterTx(t);
           if (S.view === 'activity') render(); else if (S.view === 'sent' && t.kind !== 'bridge' && [t.hash, t._h].includes((txs()[0] || {}).hash)) { const e = $app.querySelector('#txst'); if (e) { const s2 = TXST[st]; e.textContent = s2[0]; e.style.color = s2[1]; } const ha = $app.querySelector('.hact'); if (ha) ha.remove(); } } }
-      await new Promise(r => setTimeout(r, 4000)); } } finally { tracking = false; } }
+      await new Promise(r => setTimeout(r, Date.now() - nw < 90e3 ? 1500 : 4000)); } } finally { tracking = false; } }   // la mas reciente se revisa cada 1,5 s su primer minuto y medio
+/* al confirmarse una transaccion: saldo real de esa red al momento, y otra vez a los 4 s por si el nodo aun no tenia el bloque */
+function balAfterTx(t) { try { pendClear([t.hash, t._h, ...(t.prev || [])]); const n = NETS[t.netId || 'eth'];
+  if (!n || !n.rpc.length || !addrOf(n)) { paintBalances(); return; }
+  loadBalances(true, n, true); setTimeout(() => loadBalances(true, n, true), 4000); } catch (e) {} }
 function keepTx(rec) { const L = txs(); rec.from = rec.from || addrOf(NETS[rec.netId || 'eth'] || curNet()); L.unshift(rec); store.set('txs', JSON.stringify(L.slice(0, 40))); trackPending(); }
 
 /* ---------- eventos multired ---------- */
@@ -3074,7 +3115,7 @@ function bindMulti() {
     let busy = false; const lab = sl.querySelector('.tx');
     const fin = async () => { if (busy) return; if (dx >= max() - 4) { busy = true; sl.classList.add('done'); lab.textContent = PREVIEW ? 'Signing…' : 'Preparing…';
         const br = S.view === 'bridgeReview';
-        try { keepTx(await (br ? signBridge : signSwap)(m => lab.textContent = m)); if (br) trackBridges(); setTimeout(() => go('sent'), 300); } catch (e) { busy = false; console.warn('[wallet] ' + (br ? 'bridge' : 'swap'), e); go(br ? 'bridge' : 'swap'); toast(errMsg(e, br ? 'The bridge could not be sent. Try again.' : PREVIEW ? 'Could not sign the swap. Try again.' : 'The swap could not be sent. Try again.'), 1); } }
+        try { const sp0 = br ? null : swapPair(), sa0 = S.samt, sq0 = S.quote; const rec0 = await (br ? signBridge : signSwap)(m => lab.textContent = m); keepTx(rec0); if (!br) { try { pendSwap(rec0, sp0, sa0, sq0); } catch (e) {} } if (br) trackBridges(); setTimeout(() => go('sent'), 300); } catch (e) { busy = false; console.warn('[wallet] ' + (br ? 'bridge' : 'swap'), e); go(br ? 'bridge' : 'swap'); toast(errMsg(e, br ? 'The bridge could not be sent. Try again.' : PREVIEW ? 'Could not sign the swap. Try again.' : 'The swap could not be sent. Try again.'), 1); } }
       else { kn.style.transition = 'transform .2s'; setX(0); setTimeout(() => kn.style.transition = '', 220); } };
     kn.addEventListener('pointerdown', e => { x0 = e.clientX - dx; kn.setPointerCapture(e.pointerId); });
     kn.addEventListener('pointermove', e => { if (x0 !== null) setX(e.clientX - x0); });
@@ -3082,7 +3123,8 @@ function bindMulti() {
     sl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); setX(e.key === 'Enter' ? max() : dx + 50); if (dx >= max() - 4) fin(); } });
   }
   if (['home', 'send', 'swap', 'bridge'].includes(S.view) || S.sheet) { paintBalances(); if (S.view === 'home') { loadAll(); loadPrices(); } }
-  clearInterval(S.pxT); if (S.view === 'home') S.pxT = setInterval(() => { if (S.view !== 'home') return clearInterval(S.pxT); if (document.hidden) return; loadPrices(); loadAll(); }, 60000);
+  if (S.view !== 'home') { clearInterval(S.pxT); S.pxT = null; }
+  else if (!S.pxT) S.pxT = setInterval(() => { if (S.view !== 'home') { clearInterval(S.pxT); S.pxT = null; return; } if (document.hidden) return; loadPrices(); loadAll(); }, 60000);
   if (!PREVIEW && ['send', 'swap', 'bridge'].includes(S.view)) loadBalances();
   if (['swap', 'swapReview', 'bridge', 'bridgeReview'].includes(S.view)) loadPrices();
   if (['sent', 'activity'].includes(S.view)) trackPending();
