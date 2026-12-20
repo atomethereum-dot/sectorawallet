@@ -2756,6 +2756,7 @@ async function trackBridges() { if (PREVIEW || brTracking) return; brTracking = 
         const A = txs(), x = A.find(y => y.hash === t.hash); if (!x) continue; x.bst = nb;
         const r = j.receiving; if (r && r.token && /^\d+$/.test(String(r.amount || ''))) { try { x.got = ethers.formatUnits(r.amount, Number(r.token.decimals) || 18); } catch (e) {} }
         store.set('txs', JSON.stringify(A)); if (S.balAt) { S.balAt[t.toNetId] = 0; S.balAt[t.netId] = 0; }
+        try { for (const nn of [NETS[t.toNetId], NETS[t.netId]]) if (nn && nn.rpc.length && addrOf(nn)) loadBalances(true, nn, true); } catch (e) {}   // al llegar el bridge: saldo real de las dos redes al momento
         if (S.view === 'activity') render(); else if (S.view === 'sent' && (txs()[0] || {}).hash === t.hash) { const el = $app.querySelector('#txst'), b2 = BST[nb]; if (el) { el.textContent = b2[0]; el.style.color = b2[1]; } } }
       await new Promise(r => setTimeout(r, 8000)); } } finally { brTracking = false; } }
 function bRow(n, e) { const t = e.local, st = bridgeSt(t), dn = NETS[t.toNetId] || {}, tm = new Date(e.time).toLocaleTimeString(LOC(), { hour: 'numeric', minute: '2-digit' }), href = n.exp ? n.exp + e.hash : '';
