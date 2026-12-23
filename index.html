@@ -805,6 +805,15 @@ body{letter-spacing:-.006em}
 .mmc .mmi.buyi{background:none;border-radius:50%;overflow:hidden}
 .mmc .buyp{flex:none;height:34px;padding:0 16px;border-radius:99px;background:var(--b);color:#fff;font-weight:600;font-size:14px;display:grid;place-items:center}.mmc .buyp svg{display:none}
 .mmc.buy b{white-space:nowrap}
+.mmc.perp{text-decoration:none;background:radial-gradient(130% 160% at 100% 0%,rgba(14,203,129,.12),transparent 60%),var(--tile);box-shadow:inset 0 0 0 1px rgba(14,203,129,.22)}
+.mmc.perp b{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.mmc .mmi.perpi{background:rgba(14,203,129,.14);box-shadow:inset 0 0 0 1px rgba(14,203,129,.28)}
+.mmc .lvb{font-style:normal;flex:none;display:inline-flex;align-items:center;gap:5px;height:19px;padding:0 7px;border-radius:99px;background:rgba(14,203,129,.14);color:#19d38f;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.mmc .lvb:before{content:"";width:6px;height:6px;border-radius:50%;background:#19d38f;box-shadow:0 0 0 3px rgba(25,211,143,.18)}
+.mmc .buyp.perpb{background:#0ecb81;color:#02140c}
+html[data-theme="light"] .mmc.perp{background:radial-gradient(130% 160% at 100% 0%,rgba(14,180,110,.10),transparent 60%),var(--tile);box-shadow:inset 0 0 0 1px rgba(14,160,100,.25)}
+html[data-theme="light"] .mmc .lvb{color:#0b8a57;background:rgba(14,160,100,.1)}html[data-theme="light"] .mmc .lvb:before{background:#0fa968}
+html[data-theme="light"] .mmc .mmi.perpi svg{stroke:#0b9a60}
 @media (max-width:380px){.mmc .buyp{width:34px;padding:0}.mmc .buyp span{display:none}.mmc .buyp svg{display:block}}
 .mmc .t{flex:1;min-width:0}
 .mmc b{display:block;font-weight:500;font-size:15.5px;letter-spacing:-.01em}
@@ -1172,7 +1181,7 @@ const NOTR = '.wg,.slots,.ops,.mono,.notr,.bn,.anm,script,style,textarea,input';
 async function loadLang(l) { TR = null; TRP = [];
   document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
   if (l === 'en') return;
-  try { const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 6000); const r = await fetch('/i18n/' + l + '.json?v=1', { signal: ac.signal }); clearTimeout(tm); if (!r.ok) throw new Error('http');
+  try { const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 6000); const r = await fetch('/i18n/' + l + '.json?v=2', { signal: ac.signal }); clearTimeout(tm); if (!r.ok) throw new Error('http');
     const j = await r.json(), ex = {}, pats = [];
     for (const k in j) { if (/\{d?\d\}/.test(k)) { const re = new RegExp('^' + k.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\\?\{d(\d)\\?\}/g, '(\\d+(?:[.,]\\d+)?)').replace(/\\?\{(\d)\\?\}/g, '(.+?)') + '$'); pats.push({ re, out: j[k], n: k.length }); } else ex[k] = j[k]; }
     pats.sort((a, b) => b.n - a.n); TR = ex; TRP = pats; } catch (e) { TR = null; TRP = []; } }
@@ -1971,6 +1980,7 @@ V.home = () => { const sc = sec(), n = curNet(); return SCREEN(`<div class="top 
     <div class="hsub">${NETPILL()}<span class="sync" id="syncChip"><span class="dot off"></span>Offline</span></div></div>
   <div class="acts4 mm"><button data-go="send">${ic(P.send, 24, 'currentColor', 1.7)}<span>Send</span></button><button data-go="receive">${ic(P.recv, 24, 'currentColor', 1.7)}<span>Receive</span></button><button data-go="swap">${ic(P.swap, 24, 'currentColor', 1.7)}<span>Swap</span></button><button data-go="bridge">${ic(P.bridge, 24, 'currentColor', 1.7)}<span>Bridge</span></button><button data-go="security">${ic(P.shield, 24, 'currentColor', 1.7)}<span>Security</span></button></div>
   <button class="mmc buy" data-buysect="1"><span class="mmi buyi">${TOKI(tokOf(NETS.eth, 'SECT'), 44)}</span><span class="t"><b>Buy SECT</b><small>Swap ETH for SECT on Ethereum in two taps</small></span><span class="buyp"><span>Buy</span>${ic(P.chev, 16, '#fff', 2.4)}</span></button>
+  <a class="mmc perp" href="https://sectoraorg.com/dex#perps" target="_blank" rel="noopener noreferrer"><span class="mmi perpi">${ic('<path d="M7 3.5v17M17 2.5v15"/><rect x="4.75" y="7.5" width="4.5" height="8" rx="1.1"/><rect x="14.75" y="5.5" width="4.5" height="7.5" rx="1.1"/>', 24, '#19d38f', 1.8)}</span><span class="t"><b>Trade Perpetuals <i class="lvb">Live</i></b><small>Sectora DEX · 170+ markets, up to 40x</small></span><span class="buyp perpb"><span>Trade</span>${ic(P.chev, 16, '#02140c', 2.4)}</span></a>
   ${!STANDALONE() && !store.get('instHide') ? `<div class="mmc inst"><button class="instgo" data-install="1"><span class="mmi">${ic(P.import, 22, '#fff', 1.8)}</span><span class="t"><b>Install the app</b><small>Add Sectora to your home screen. It opens full screen, like an app.</small></span></button><button class="instx" data-insthide="1" aria-label="Hide">${ic('<path d="M6 6l12 12M18 6L6 18"/>', 16, 'currentColor', 2)}</button></div>` : ''}
   <button class="mmc" data-go="security"><span class="mmi">${ic(P.shield, 22, '#fff', 1.8)}</span><span class="t"><b>${sc.score === sc.total ? 'Your wallet is protected' : 'Improve your protection'}</b><small>${sc.score} of ${sc.total} security checks passed</small><span class="segs">${sc.items.map(i => `<i class="${i.ok ? 'on' : ''}"></i>`).join('')}</span></span>${ic(P.chev, 18, 'currentColor', 1.8)}</button>
   <button class="mmc" data-go="assets"><span class="mmi alt">${ic(P.rwa, 22, 'currentColor', 1.7)}</span><span class="t"><b>Tokenize real-world assets</b><small>In development · launches with SectoraEVM</small></span>${ic(P.chev, 18, 'currentColor', 1.8)}</button>
